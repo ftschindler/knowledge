@@ -17,6 +17,9 @@ stale_after: '2027-03-03'
 generated:
   by: opencode/claude-opus-5.5
   at: '2026-12-04T10:00:00+01:00'
+verified:
+  by: human:felix_schindler
+  at: '2026-12-03T23:20:05Z'
 sources:
 - id: filippo
   resource: https://words.filippo.io/nsa-advisory/
