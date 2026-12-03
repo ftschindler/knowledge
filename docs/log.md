@@ -2,6 +2,7 @@
 
 ## 2026-12-03
 
+- add guide, "Harden SSH after the NSA post-quantum advisory"
 - add investigation, "LeOn Audio-Aufnahme: Sicherheitsanalyse", on TLS-X25519 breakage, irreversible ML training and voice-cloning risks after the NSA Advisory of 2 December 2026
 - add finding, "Plasma on Wayland freezes after an i915 GPU hang, whilst a call carries on"
 - add guide, "Move an Alder Lake GPU from i915 to xe", as a draft

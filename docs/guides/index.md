@@ -21,3 +21,4 @@ Conventions:
 - [Pin an AUR package to an older version with a paru PKGBUILD repo](pin_an_aur_package_to_an_older_version_with_a_paru_pkgbuild_repo.md) - masking the AUR with a local checkout when the distribution is too far behind to satisfy an exact dependency, and the Mode setting that makes it a no-op
 - [Cap the Docker build cache on rootless Docker](cap_the_docker_build_cache_on_rootless_docker.md) - one daemon.json setting in the user's config rather than /etc, and the buildx check that proves it was read
 - [Move an Alder Lake GPU from i915 to xe](move_an_alder_lake_gpu_from_i915_to_xe.md) - a GRUB entry booted once to test it, then xe for every entry and a hand-written one kept for i915
+- [Harden SSH after the NSA post-quantum advisory](harden_ssh_after_the_nsa_post_quantum_advisory.md) - ML-DSA keys where a server takes them and RSA 4096 where it does not, one key per service, and an sshd drop-in applied in an order that cannot lock you out
