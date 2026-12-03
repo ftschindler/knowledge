@@ -13,26 +13,67 @@ tags:
 - tls
 - voice-cloning
 - school-software
-references:
-- https://www.leon-nrw.de
-- https://words.filippo.io/nsa-advisory/
-- https://www.outermedia.de/referenzen/leon
+sources:
+- id: leon-website
+  resource: https://www.leon-nrw.de
+  title: 'LeOn - Leseraum Online'
+  last_modified: '2026-12-03'
+- id: leon-datenschutz
+  resource: https://www.leon-nrw.de/datenschutz
+  title: 'Datenschutzerklärung'
+  last_modified: '2026-12-03'
+- id: leon-nutzungsbedingungen
+  resource: https://www.leon-nrw.de/nutzungsbedingungen
+  title: 'Nutzungsbedingungen'
+  last_modified: '2026-12-03'
+- id: leon-avv
+  resource: https://www.leon-nrw.de/sites/default/files/2023-12/AVV_LeOn_0.pdf
+  title: 'Vereinbarung zur Auftragsverarbeitung (AVV)'
+  last_modified: '2026-12-03'
+- id: leon-unterauftragsverarbeiter
+  resource: https://www.leon-nrw.de/sites/default/files/2023-07/Unterauftragsverarbeiter.pdf
+  title: 'Liste der Unterauftragsverarbeiter'
+  last_modified: '2026-12-03'
+- id: leon-tom
+  resource: https://www.leon-nrw.de/sites/default/files/2024-01/Technisch%20Organisatorische%20Ma%C3%9Fnahmen%20Version%2040_20240121.pdf
+  title: 'Technisch-organisatorische Massnahmen (TOM)'
+  last_modified: '2026-12-03'
+- id: leon-faq
+  resource: https://www.leon-nrw.de/faq-haeufige-fragen
+  title: 'FAQ - häufige Fragen'
+  last_modified: '2026-12-03'
+- id: leon-karaoke
+  resource: https://www.leon-nrw.de/karaoke-auswertung
+  title: 'Karaoke-Auswertung'
+  last_modified: '2026-12-03'
+- id: nsa-advisory
+  resource: https://words.filippo.io/nsa-advisory/
+  title: 'NSA Advisory Analyse von Filippo Valsorda'
+  last_modified: '2026-12-02'
+- id: leon-presse
+  resource: https://www.land.nrw/pressemitteilung/leon-macht-spass-und-findet-anerkennung
+  title: 'Pressemitteilung Deutscher Lesepreis'
+  last_modified: '2026-12-03'
+- id: outermedia-referenz
+  resource: https://www.outermedia.de/referenzen/leon
+  title: 'OUTERMEDIA Referenz'
+  last_modified: '2026-12-03'
 ---
 
 ## LeOn Audio-Aufnahme: Sicherheitsanalyse
 
 ### Was ist LeOn?
 
-LeOn (Leseraum Online) ist eine webbasierte Anwendung zur Leseförderung für Schülerinnen und Schüler der zweiten bis sechsten Klasse. Entwickelt wurde sie vom Lehrstuhl für Fachdidaktik Deutsch der Technischen Universität Chemnitz (Prof. Dr. Michael Krelle) und der OUTERMEDIA GmbH in Berlin. Gefördert wird das Projekt vom Ministerium für Schule und Bildung des Landes Nordrhein-Westfalen.
+LeOn (Leseraum Online) ist eine webbasierte Anwendung zur Leseförderung für Schülerinnen und Schüler der zweiten bis sechsten Klasse. Entwickelt wurde sie vom Lehrstuhl für Fachdidaktik Deutsch der Technischen Universität Chemnitz (Prof. Dr. Michael Krelle) und der OUTERMEDIA GmbH in Berlin. Gefördert wird das Projekt vom Ministerium für Schule und Bildung des Landes Nordrhein-Westfalen[^leon-website].
 
-Seit dem Schuljahr 2023/24 steht LeOn allen allgemeinbildenden Schulen in NRW kostenfrei zur Verfügung. Rund 120.000 Nutzerinnen und Nutzer an mehr als 3.400 Schulen verwenden die Anwendung (Stand: Februar 2025). Im Februar 2025 erhielt LeOn den Deutschen Lesepreis 2025 in der Kategorie "Herausragende Leseförderung mit digitalen Medien".
+Seit dem Schuljahr 2023/24 steht LeOn allen allgemeinbildenden Schulen in NRW kostenfrei zur Verfügung. Rund 120.000 Nutzerinnen und Nutzer an mehr als 3.400 Schulen verwenden die Anwendung (Stand: Februar 2025). Im Februar 2025 erhielt LeOn den Deutschen Lesepreis 2025 in der Kategorie "Herausragende Leseförderung mit digitalen Medien"[^leon-presse].
 
 ### Die Einwilligungsfrage
 
-Für die Nutzung von LeOn benötigen Erziehungsberechtigte zwei separate Einwilligungen:
+Für die Nutzung von LeOn benötigen Erziehungsberechtigte zwei separate Einwilligungen[^leon-nutzungsbedingungen]:
 
 1. **Allgemeine Nutzung:** Kenntnisnahme der Datenschutzerklärung und Nutzungsbedingungen
-2. **Audio-Aufzeichnungen:** Separate, freiwillige Einwilligung für die Aufnahme von Leseübungen (Karaoke-Raum und Hörspielwerkstatt)
+2. **Audio-Aufzeichnungen:** Separate, freiwillige Einwilligung für die Aufnahme von Leseübungen (Karaoke-Raum und Hörspielwerkstatt)[^leon-karaoke]
 
 Die Audio-Funktion ermöglicht es Kindern, das Vorlesen von Lesetexten aufzunehmen und für die Lehrkraft freizuschalten. Diese kann damit den Leselernprozess individueller fördern und persönliches Feedback geben.
 
@@ -40,17 +81,17 @@ Die Audio-Funktion ermöglicht es Kindern, das Vorlesen von Lesetexten aufzunehm
 
 **Vor dem Hintergrund der aktuellen Sicherheitslage im Internet sollten Erziehungsberechtigte der Audio-Aufzeichnung in LeOn nicht zustimmen.**
 
-Die Risiken überwiegen den pädagogischen Nutzen. Die technischen Schutzmassnahmen sind nach aktuellen Erkenntnissen nicht ausreichend, um die Stimme Ihres Kindes vor unbefugtem Zugriff zu schützen. Einmal erfasste Audiodaten können nicht zuverlässig gelöscht werden und bleiben potentiell dauerhaft verfügbar.
+Die Risiken überwiegen den pädagogischen Nutzen. Die technischen Schutzmassnahmen sind nach aktuellen Erkenntnissen nicht ausreichend, um die Stimme Ihres Kindes vor unbefugtem Zugriff zu schützen. Einmal erfasste Audiodaten können nicht zuverlässig gelöscht werden und bleiben potentiell dauerhaft verfügbar[^outermedia-referenz].
 
 ### Das gravierendste Problem: Mithören genügt
 
 #### TLS-Verschlüsselung bietet keinen zuverlässigen Schutz mehr
 
-LeOn verwendet zur Datenübertragung TLS 1.3 mit der Verschlüsselung `TLS_AES_256_GCM_SHA384`. Das Zertifikat wird von DigiCert ausgestellt und ist bis Januar 2027 gültig. Diese Angaben stammen aus den HTTP-Headern der LeOn-Server (Stand: Dezember 2026).
+LeOn verwendet zur Datenübertragung TLS 1.3 mit der Verschlüsselung `TLS_AES_256_GCM_SHA384`. Das Zertifikat wird von DigiCert ausgestellt und ist bis Januar 2027 gültig. Diese Angaben stammen aus den HTTP-Headern der LeOn-Server (Stand: Dezember 2026)[^leon-website].
 
 **Das Problem:** TLS 1.3 verwendet für den Schlüsselaustausch standardmäßig elliptische Kurven wie X25519 oder P-256. Am 2. Dezember 2026 veröffentlichte die NSA einen Advisory, der vor diesen Verfahren warnt. Der Kryptograph Filippo Valsorda analysierte den Advisory auf words.filippo.io und kam zu dem Schluss:
 
-> "256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we thought"
+> "256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we thought"[^nsa-advisory].
 
 Es handelt sich nicht um einen Quantenangriff, sondern um einen klassischen Angriff, der von KI-Firmen ("Frontier SI companies") entdeckt wurde. Die NSA empfiehlt einen sofortigen Übergang zu Post-Quantum-Kryptographie (ML-KEM, ML-DSA).
 
@@ -60,7 +101,7 @@ Es handelt sich nicht um einen Quantenangriff, sondern um einen klassischen Angr
 
 Der NSA-Advisory warnt explizit:
 
-> "Adversaries are already collecting encrypted information to decrypt once the capabilities become available"
+> "Adversaries are already collecting encrypted information to decrypt once the capabilities become available"[^nsa-advisory].
 
 Geheimdienste sammeln seit Jahren verschlüsselten Internetverkehr. Die Snowden-Enthüllungen zeigten, dass Massenüberwachungsprogramme wie TEMPORA (GCHQ) und PRISM (NSA) Internetverkehr mitschneiden. Mit den neuen Angriffsmethoden kann dieser gesammelte Traffic jetzt entschlüsselt werden.
 
@@ -89,15 +130,15 @@ Es braucht keinen Server-Einbruch mehr. Passives Mithören genügt.
 Laut der Vereinbarung zur Auftragsverarbeitung (AVV) werden Audio-Aufnahmen auf Servern folgender Anbieter gespeichert:
 
 - **IONOS SE**, Elgendorfer Str. 57, 56410 Montabaur, Deutschland
-- **OVH GmbH**, Christophstraße 19, 50670 Köln, Deutschland
+- **OVH GmbH**, Christophstraße 19, 50670 Köln, Deutschland[^leon-unterauftragsverarbeiter].
 
-Diese Information stammt aus der Liste der Unterauftragsverarbeiter (Version 1.0, 15.06.2023), verfügbar unter leon-nrw.de.
+Diese Information stammt aus der Liste der Unterauftragsverarbeiter (Version 1.0, 15.06.2023), verfügbar unter leon-nrw.de[^leon-avv].
 
 **Die Daten werden während der Verarbeitung im Klartext gespeichert.** Das ist für die ML-Verarbeitung notwendig, bedeutet aber: Wer Zugang zu den Servern hat, hat Zugang zu allen Audio-Aufnahmen.
 
 #### Wer hat Server-Zugang?
 
-Laut den technisch-organisatorischen Massnahmen (TOM, Version 40, 12.01.2024) gelten folgende Zugriffsregeln:
+Laut den technisch-organisatorischen Massnahmen (TOM, Version 40, 12.01.2024) gelten folgende Zugriffsregeln[^leon-tom]:
 
 - Minimale Anzahl an Administratoren
 - Zugriff nur für Mitarbeiter mit spezieller Schulung
@@ -147,7 +188,7 @@ Stimmen sind biometrische Merkmale, vergleichbar mit Fingerabdrücken. Datenbank
 
 Laut FAQ auf leon-nrw.de:
 
-> "Im Rahmen von LeOn soll in den nächsten Monaten maschinelles Lernen eingesetzt werden, um die Leseflüssigkeit der Leseproben der Schülerinnen und Schüler einzuschätzen. Konkret bedeutet dies, dass die Leseprobe zu Text umgewandelt wird."
+> "Im Rahmen von LeOn soll in den nächsten Monaten maschinelles Lernen eingesetzt werden, um die Leseflüssigkeit der Leseproben der Schülerinnen und Schüler einzuschätzen. Konkret bedeutet dies, dass die Leseprobe zu Text umgewandelt wird."[^leon-faq]
 
 **Nicht dokumentiert ist:**
 
@@ -158,19 +199,19 @@ Laut FAQ auf leon-nrw.de:
 
 #### Wo findet die Transkription statt?
 
-Die Datenschutzerklärung besagt, dass Audio-Daten auf Servern in Deutschland gespeichert werden. **Unklar bleibt, ob:**
+Die Datenschutzerklärung besagt, dass Audio-Daten auf Servern in Deutschland gespeichert werden[^leon-datenschutz]. **Unklar bleibt, ob:**
 
 - Die Speech-to-Text-Umwandlung auf denselben Servern erfolgt
 - Die Daten für die Verarbeitung an Dritte weitergegeben werden
 - Bei Nutzung einer Cloud-API Daten Deutschland verlassen
 
-Die AVV erwähnt Atlassian Pty Ltd (Sydney, Australien) als Unterauftragsverarbeiter für den Service Desk. Das zeigt: Drittland-Übermittlungen sind im System vorgesehen.
+Die AVV erwähnt Atlassian Pty Ltd (Sydney, Australien) als Unterauftragsverarbeiter für den Service Desk. Das zeigt: Drittland-Übermittlungen sind im System vorgesehen[^leon-unterauftragsverarbeiter].
 
 #### Wer hat Zugriff auf das trainierte Modell?
 
 Laut FAQ:
 
-> "Ein Teil der Daten wird genutzt werden, um ein lokales Modell zu trainieren. Das Modell wird dann nur für genau diesen Zweck und zwar im Rahmen von Schul-Software eingesetzt."
+> "Ein Teil der Daten wird genutzt werden, um ein lokales Modell zu trainieren. Das Modell wird dann nur für genau diesen Zweck und zwar im Rahmen von Schul-Software eingesetzt."[^leon-faq]
 
 **Der Begriff "lokales Modell" ist nicht definiert.** Es könnte bedeuten:
 
@@ -186,7 +227,7 @@ Eine wissenschaftliche Publikation oder ein technischer Report zur ML-Architektu
 
 Die Datenschutzerklärung verspricht:
 
-> "Aufnahmen können jederzeit von den Nutzern selbst gelöscht werden. Ansonsten werden die Aufnahmen in jedem Fall spätestens 24 Monate nach dem letzten Login automatisiert gelöscht."
+> "Aufnahmen können jederzeit von den Nutzern selbst gelöscht werden. Ansonsten werden die Aufnahmen in jedem Fall spätestens 24 Monate nach dem letzten Login automatisiert gelöscht."[^leon-datenschutz]
 
 **Das gilt aber nur für die Rohdaten.** Wenn Audio-Aufnahmen zum Training eines Machine-Learning-Modells verwendet wurden, greift die Löschung nicht.
 
@@ -211,7 +252,7 @@ Wenn die Audio-Aufnahmen Ihres Kindes zum Training verwendet wurden:
 
 Die Einwilligungserklärung erwähnt diese Problematik nicht. Sie besagt lediglich:
 
-> "Für die Rückmeldung durch Lehrkraft werden Lösungen des maschinellen Lernens eingesetzt, um aus dem Audio eine visuelle Darstellung für die Lehrkraft zu erzeugen. Für eine optimale Unterstützung wird ein Teil der Aufnahmen verwendet, um diesen Prozess mittels maschinellen Lernens stetig zu verbessern."
+> "Für die Rückmeldung durch Lehrkraft werden Lösungen des maschinellen Lernens eingesetzt, um aus dem Audio eine visuelle Darstellung für die Lehrkraft zu erzeugen. Für eine optimale Unterstützung wird ein Teil der Aufnahmen verwendet, um diesen Prozess mittels maschinellen Lernens stetig zu verbessern."[^leon-datenschutz]
 
 Von "Training", "Modell" oder "nicht widerrufbarer Verarbeitung" steht nichts darin.
 
@@ -262,18 +303,4 @@ LeOn ist auch ohne Audio-Aufnahme voll nutzbar. Alle Räume ausser Karaoke und H
 
 Sollte sich die Sicherheitslage ändern (Post-Quantum-Umstellung, transparente ML-Dokumentation), kann die Entscheidung jederzeit überdacht werden. Die Einwilligung ist freiwillig und widerrufbar.
 
-### Quellen
 
-1. **LeOn Website:** <https://www.leon-nrw.de>
-2. **Datenschutzerklärung:** <https://www.leon-nrw.de/datenschutz>
-3. **Nutzungsbedingungen:** <https://www.leon-nrw.de/nutzungsbedingungen>
-4. **AVV (Auftragsverarbeitung):** <https://www.leon-nrw.de/sites/default/files/2023-12/AVV_LeOn_0.pdf>
-5. **Unterauftragsverarbeiter:** <https://www.leon-nrw.de/sites/default/files/2023-07/Unterauftragsverarbeiter.pdf>
-6. **TOM (Technisch-organisatorische Massnahmen):** <https://www.leon-nrw.de/sites/default/files/2024-01/Technisch%20Organisatorische%20Ma%C3%9Fnahmen%20Version%2040_20240121.pdf>
-7. **FAQ:** <https://www.leon-nrw.de/faq-haeufige-fragen>
-8. **Karaoke-Auswertung:** <https://www.leon-nrw.de/karaoke-auswertung>
-9. **NSA Advisory Analyse:** <https://words.filippo.io/nsa-advisory/> (2. Dezember 2026)
-10. **Pressemitteilung Deutscher Lesepreis:** <https://www.land.nrw/pressemitteilung/leon-macht-spass-und-findet-anerkennung>
-11. **OUTERMEDIA Referenz:** <https://www.outermedia.de/referenzen/leon>
-
-*Kontakt für Rückfragen an LeOn: <support@leon-nrw.de>*
