@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04
+
+- rewrite guide, "Harden SSH after the NSA post-quantum advisory", as ten ordered steps
+
 ## 2026-12-03
 
 - add guide, "Harden SSH after the NSA post-quantum advisory"
