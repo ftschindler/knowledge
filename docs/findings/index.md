@@ -20,6 +20,10 @@ And the subject lives in the tags rather than in a directory, per
 
 ## 2026
 
+### December
+
+- 2026-12-03: [Plasma on Wayland freezes after an i915 GPU hang, whilst a call carries on](20261203_plasma_on_wayland_freezes_after_an_i915_gpu_hang_whilst_audio_carries_on.md) - a desktop that never recovers from a GPU reset, no TTY because the compositor owns the keyboard, and what to catch before rebooting
+
 ### November
 
 - 2026-11-30: [Autologon set up with Autologon.exe is gone after the next boot](20261130_autologon_set_up_with_autologon_exe_is_gone_after_the_next_boot.md) - a logon counter the unattended install left behind, spent before the new account is set up, and a boot that clears the lot without logging a failure

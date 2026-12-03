@@ -1,5 +1,11 @@
 # Log
 
+## 2026-12-03
+
+- add finding, "Plasma on Wayland freezes after an i915 GPU hang, whilst a call carries on"
+- add guide, "Move an Alder Lake GPU from i915 to xe", as a draft
+- link the new finding from "Dell Precision 5470"
+
 ## 2026-11-30
 
 - add finding, "Autologon set up with Autologon.exe is gone after the next boot"
