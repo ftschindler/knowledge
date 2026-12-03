@@ -20,8 +20,22 @@ And the subject lives in the tags rather than in a directory, per
 
 ## 2026
 
+### December
+
+- 2026-12-03: [Plasma on Wayland freezes after an i915 GPU hang, whilst a call carries on](20261203_plasma_on_wayland_freezes_after_an_i915_gpu_hang_whilst_audio_carries_on.md) - a desktop that never recovers from a GPU reset, no TTY because the compositor owns the keyboard, and what to catch before rebooting
+
+### November
+
+- 2026-11-30: [Autologon set up with Autologon.exe is gone after the next boot](20261130_autologon_set_up_with_autologon_exe_is_gone_after_the_next_boot.md) - a logon counter the unattended install left behind, spent before the new account is set up, and a boot that clears the lot without logging a failure
+- 2026-11-18: [An MCP server without tool annotations looks destructive to every client](20261118_an_mcp_server_without_tool_annotations_looks_destructive_to_every_client.md) - every hint defaults to the cautious value, so a query tool and a mail-sending one look the same until the server says otherwise
+- 2026-11-17: [The Plasma lock screen logs a failed login on every resume, and faillock locks the account](20261117_the_plasma_lock_screen_logs_a_failed_login_on_every_resume.md) - no keypress at all, just a cancelled password prompt that pam_unix calls a wrong password
+- 2026-11-10: [docker volume prune -a deletes a Compose database while the stack is down](20261110_docker_volume_prune_a_deletes_a_compose_database_while_the_stack_is_down.md) - volumes named after the directory, a stopped stack that leaves its database unattached, and the worktree that quietly gets an empty one
+- 2026-11-10: [Deleting every image and container leaves rootless Docker using 100 GB](20261110_deleting_every_image_and_container_leaves_rootless_docker_using_100g.md) - a build cache and untagged images that no listing shows, stored where most advice does not look
+
 ### October
 
+- 2026-10-30: [wshm accepts auto_fix and auto-merge settings that its open-source build never acts on](20261030_wshm_accepts_auto_fix_and_auto_merge_settings_its_open_source_build_never_acts_on.md) - the hook registry that decides an open-core split, and the queue that ranks pull requests and then declines to merge one
+- 2026-10-29: [A phantom touch pins the pointer to one point in the system tray](20261029_a_phantom_touch_pins_the_pointer_to_one_point_in_the_system_tray.md) - a touchscreen contact that never lifts, and why an absolute device undoes every attempt to move the mouse away
 - 2026-10-20: [uvx --from silently runs the system binary when the package ships no executable](20261020_uvx_from_silently_runs_the_system_binary_when_the_package_ships_no_executable.md) - a download, an install and a plausible version, none of which came from the package
 - 2026-10-20: [Bun's auto-install ignores the version pinned in package.json](20261020_bun_auto_install_ignores_the_version_pinned_in_package_json.md) - the clean working directory that costs the pin, and why a skill is better off keeping its node_modules
 - 2026-10-15: [A tag pushed after its commit is rejected as missing necessary objects](20261015_a_tag_pushed_after_its_commit_is_rejected_as_missing_necessary_objects.md) - a second push carrying the tag alone, and the release that stopped half way with a version number spent

@@ -1,5 +1,74 @@
 # Log
 
+## 2026-12-03
+
+- add guide, "Harden SSH after the NSA post-quantum advisory"
+- add investigation, "LeOn Audio-Aufnahme: Sicherheitsanalyse", on TLS-X25519 breakage, irreversible ML training and voice-cloning risks after the NSA Advisory of 2 December 2026
+- add finding, "Plasma on Wayland freezes after an i915 GPU hang, whilst a call carries on"
+- add guide, "Move an Alder Lake GPU from i915 to xe", as a draft
+- link the new finding from "Dell Precision 5470"
+- revise "Move an Alder Lake GPU from i915 to xe" after carrying it out, and take it out of draft
+
+## 2026-11-30
+
+- add finding, "Autologon set up with Autologon.exe is gone after the next boot"
+
+## 2026-11-18
+
+- add tool page, "Math*DB MCP (MaRDI4NFDI)", as a draft
+- add finding, "An MCP server without tool annotations looks destructive to every client", as a draft
+
+## 2026-11-17
+
+- add finding, "The Plasma lock screen logs a failed login on every resume, and faillock locks the account"
+- add wish, "Following people and projects like the old days of RSS"
+- add decision, "Self-hosting Miniflux as a feed reader", as a draft
+
+- add investigation, "Type annotations for a Python library: the options", on annotation placement, syntax and Python floor, checkers, strictness, interface typing and arrays, with pymor#2680 placed among them
+- add principle, "Run a type checker against the project environment in CI, not in an isolated hook"
+- add tool page, "pyMOR"
+- extended the principle "A declared-but-inert config documents intent, not enforcement" with type annotations that no checker runs on
+
+## 2026-11-16
+
+- added a section to the tool page "Inference Manager (Canonical)" on sudo not finding snap commands on Arch, and the sudoers drop-in that fixes it
+- add tool page, "Inference Manager (Canonical)", on the inference CLI and proxy over Canonical's inference snaps, written from the documentation
+
+## 2026-11-15
+
+- add hardware page, "Lenovo ThinkPad X390 Yoga", a 13-inch Whiskey Lake convertible with Wacom pen and touch, classic Realtek HDA audio, and no discrete GPU
+
+## 2026-11-10
+
+- add tool page, "Docker", on running it rootless on Arch and where its config, data and logs live when it is
+- add finding, "Deleting every image and container leaves rootless Docker using 100 GB", on the build cache and untagged images that survive and where the containerd store keeps them
+- add finding, "docker volume prune -a deletes a Compose database while the stack is down", on Compose volume naming, unattached volumes of stopped stacks, and worktrees getting volumes of their own
+- add guide, "Cap the Docker build cache on rootless Docker", on BuildKit garbage collection in the user's daemon.json and checking it through buildx
+
+## 2026-10-30
+
+- add tool page, "wshm", on the self-hosted repo agent: what its Apache-2.0 edition triages and scores, which advertised features are paid or unimplemented, and the three shapes it runs in
+- add finding, "wshm accepts auto_fix and auto-merge settings that its open-source build never acts on", carrying the verdict against adopting it and the way to read an open-core split. Linked from the wshm tool page
+
+## 2026-10-29
+
+- add finding, "A phantom touch pins the pointer to one point in the system tray", on a touchscreen contact that never lifts and the absolute reporting that makes the pointer snap back
+
+## 2026-10-28
+
+- added a naming rule to the guide "Authenticate a CLI from the keyring with a PATH shim": the
+  `service` attribute names the tool as `<name>-<owner>` from its repository rather than the
+  service it talks to, with the two-command form for renaming an entry that already exists.
+  Updated every example to `jira-cli-ankitpokhrel`
+
+## 2026-10-27
+
+- add guide, "Pin an AUR package to an older version with a paru PKGBUILD repo", on checking the matching commit into a local repo that masks the AUR, and the Mode setting that makes the pin a no-op
+
+## 2026-10-26
+
+- add guide, "Add Scaleway as an opencode provider", on enabling the provider with one API key and pinning every oh-my-openagent slot from a catalogue measured with real inference calls
+
 ## 2026-10-23
 
 - add guide, "Get started with direnv on Linux", on installing it, hooking the shell, the allow step that gates an .envrc, and the limit that keeps it hygiene rather than a boundary
