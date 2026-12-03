@@ -302,5 +302,3 @@ LeOn ist auch ohne Audio-Aufnahme voll nutzbar. Alle Räume ausser Karaoke und H
 - **Audio-Aufnahme:** Nein
 
 Sollte sich die Sicherheitslage ändern (Post-Quantum-Umstellung, transparente ML-Dokumentation), kann die Entscheidung jederzeit überdacht werden. Die Einwilligung ist freiwillig und widerrufbar.
-
-
