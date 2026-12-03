@@ -108,12 +108,12 @@ LeOn verwendet zur Datenübertragung TLS 1.3 mit der Verschlüsselung `TLS_AES_2
 
 Es handelt sich nicht um einen Quantenangriff, sondern um einen klassischen Angriff, der von KI-Firmen ("Frontier SI companies") entdeckt wurde. Die NSA empfiehlt einen sofortigen Übergang zu Post-Quantum-Kryptographie (ML-KEM, ML-DSA)[^nsa-advisory-pdf].
 
-**Verifiziert: Alle LeOn-Endpoints verwenden X25519**
+#### Verifiziert: Alle LeOn-Endpoints verwenden X25519
 
 Wir haben alle 7 LeOn-Endpoints getestet. **Alle verwenden X25519** für den Key-Exchange[^eigene-tls-tests]:
 
 | Endpoint | TLS-Version | Cipher Suite | Key Exchange | Status |
-|----------|-------------|--------------|--------------|--------|
+| ---------- | ------------- | -------------- | -------------- | -------- |
 | `app.leon-nrw.de` | TLSv1.3 | TLS_AES_256_GCM_SHA384 | **X25519** | 🔴 GEBROCHEN |
 | `login.leon-nrw.de` | TLSv1.3 | TLS_AES_256_GCM_SHA384 | **X25519** | 🔴 GEBROCHEN |
 | `uploads.leon-nrw.de` | TLSv1.3 | TLS_AES_256_GCM_SHA384 | **X25519** | 🔴 GEBROCHEN |
@@ -129,7 +129,8 @@ for endpoint in app.leon-nrw.de login.leon-nrw.de uploads.leon-nrw.de tasks.leon
 ```
 
 **Erwartete Ausgabe:**
-```
+
+```text
 SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / x25519 / RSASSA-PSS
 ```
 
@@ -146,7 +147,7 @@ Geheimdienste sammeln seit Jahren verschlüsselten Internetverkehr. Die Snowden-
 **Wer heute schon mithören kann:**
 
 | Akteur | Fähigkeit | Quelle |
-|----------|-------------|--------|
+| ---------- | ------------- | -------- |
 | **NSA / Five Eyes** | Sammelt TLS-Traffic seit Jahren | Snowden-Dokumente |
 | **BND** | Betreibt eigene Überwachungsinfrastruktur | Öffentliche Berichte |
 | **Andere Geheimdienste** | China, Russland, Israel verfügen über ähnliche Programme | Öffentliche Berichte |
