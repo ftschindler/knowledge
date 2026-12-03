@@ -1,5 +1,5 @@
 ---
-type: blueprint
+type: Blueprint
 title: Home Assistant Agent Integration via MCP
 description: Full remote agent access to Home Assistant through MCP server and best-practices skill, without oh-my-openagent
 status: implemented
@@ -21,16 +21,17 @@ references:
 - https://github.com/homeassistant-ai/skills
 ---
 
-# Home Assistant Agent Integration via MCP
+## Home Assistant Agent Integration via MCP
 
-## Overview
+### Overview
 
 This blueprint delivers **full remote agent access** to a Home Assistant instance through two components:
 
-1. **MCP Server** (`voska/hass-mcp`) — Real-time WebSocket connection for device control, Lovelace editing, history queries
-2. **Best-Practices Skill** (`homeassistant-ai/skills`) — Read-only knowledge that prevents anti-patterns (native HA constructs over templates)
+1. **MCP Server** (`voska/hass-mcp`) - Real-time WebSocket connection for device control, Lovelace editing, history queries
+2. **Best-Practices Skill** (`homeassistant-ai/skills`) - Read-only knowledge that prevents anti-patterns (native HA constructs over templates)
 
 **What the agent can do:**
+
 - Read all entity states in real-time
 - Control lights, locks, climate, media, covers, fans, switches
 - Edit Lovelace dashboards with live preview + automatic backups
@@ -39,6 +40,7 @@ This blueprint delivers **full remote agent access** to a Home Assistant instanc
 - All via secure MCP layer (token never exposed to agent)
 
 **What this blueprint does NOT require:**
+
 - oh-my-openagent plugin (not used here)
 - Docker (runs via `uvx` directly)
 - Root access (fully rootless)
@@ -47,7 +49,7 @@ This blueprint delivers **full remote agent access** to a Home Assistant instanc
 ## Prerequisites
 
 | Requirement | Why | How to verify |
-|-------------|-----|---------------|
+| ------------- | ----- | --------------- |
 | Home Assistant instance (2024.x+) | MCP server connects via WebSocket API | `https://your-ha.local:8123` reachable |
 | Long-lived access token | Authentication for MCP→HA connection | Profile → Security → Create token |
 | opencode with MCP support | Loads MCP servers from config | `opencode --version` ≥ 2.x |
@@ -62,7 +64,7 @@ This blueprint delivers **full remote agent access** to a Home Assistant instanc
 4. Click **Create Long-Lived Access Token**
 5. Name it `opencode-agent` (or similar)
 6. Copy the token (starts with `eyJ...`)
-7. Store securely — valid for 10 years, full user permissions
+7. Store securely - valid for 10 years, full user permissions
 
 ## Installation
 
@@ -77,7 +79,7 @@ The best-practices skill is already installed via akit:
 
 **Location:** `/home/felix/.agents/skills/home-assistant-best-practices/` (16 files)
 
-**What it does:** Teaches native HA patterns — e.g., use `condition: numeric_state` instead of `condition: template`, which HA validates at load time rather than failing silently at runtime.
+**What it does:** Teaches native HA patterns - e.g., use `condition: numeric_state` instead of `condition: template`, which HA validates at load time rather than failing silently at runtime.
 
 ### Step 2: Configure MCP Server
 
@@ -121,18 +123,21 @@ The MCP server starts automatically on first agent request that needs HA access.
 ### Network Considerations
 
 **Local LAN (this blueprint):**
+
 - `HA_URL` = `http://homeassistant.local:8123` or `http://192.168.x.x:8123`
 - opencode machine must be on same network as HA
 - No firewall changes needed
 - Token transmitted unencrypted (LAN only)
 
 **Remote via Home Assistant Cloud:**
+
 - `HA_URL` = `https://your-url.nabu.casa`
 - Requires HA Cloud subscription (~$5/month)
 - Encrypted tunnel, no port forwarding
 - Same config, just different URL
 
 **Remote via VPN (Tailscale/ZeroTier):**
+
 - `HA_URL` = `http://100.x.y.z:8123` (Tailscale IP)
 - VPN must be active on opencode machine
 - Encrypted, no public exposure
@@ -140,12 +145,12 @@ The MCP server starts automatically on first agent request that needs HA access.
 ### Security Model
 
 | Layer | Protection |
-|-------|------------|
+| ------- | ------------ |
 | **Token storage** | `.env.hass_mcp_voska` (mode 600, gitignored) |
-| **Token exposure** | Never sent to agent — MCP holds it |
+| **Token exposure** | Never sent to agent - MCP holds it |
 | **Network** | Local LAN only (unless HA Cloud/VPN) |
-| **Rate limiting** | None built-in — agent self-limits |
-| **Permissions** | Full user permissions — use non-admin user if concerned |
+| **Rate limiting** | None built-in - agent self-limits |
+| **Permissions** | Full user permissions - use non-admin user if concerned |
 | **Audit trail** | HA logs all actions, attributed to token owner |
 
 ### File Permissions
@@ -161,7 +166,7 @@ The env file is already set to mode 600 (owner read/write only).
 ### What the Agent Can Do
 
 | Capability | Tool | Example |
-|------------|------|---------|
+| ------------ | ------ | --------- |
 | **Read entity state** | `get_entity` | "What's the temperature in the living room?" |
 | **List entities** | `list_entities` | "Show me all lights in the bedroom" |
 | **Control devices** | `entity_action` | "Turn off all kitchen lights" |
@@ -175,11 +180,11 @@ The env file is already set to mode 600 (owner read/write only).
 
 The voska MCP server supports **live Lovelace editing**:
 
-- `list_dashboards` — List all dashboards (storage mode only)
-- `get_dashboard_config` — Get full dashboard config
-- `add_card` / `update_card` / `remove_card` / `move_card` — Edit cards
-- `list_view_sections` — List sections in a "sections"-type view
-- `add_view` / `remove_view` / `update_view` — Edit views
+- `list_dashboards` - List all dashboards (storage mode only)
+- `get_dashboard_config` - Get full dashboard config
+- `add_card` / `update_card` / `remove_card` / `move_card` - Edit cards
+- `list_view_sections` - List sections in a "sections"-type view
+- `add_view` / `remove_view` / `update_view` - Edit views
 
 **Automatic backups:** Before every write, the current config is saved to `~/.hass-mcp/dashboard-backups/`. Can restore via `restore_dashboard`.
 
@@ -192,60 +197,74 @@ The voska MCP server supports **live Lovelace editing**:
 After filling in the env file and restarting opencode, try these:
 
 1. **Basic connectivity:**
-   ```
+
+   ```text
    What's the current state of the sun entity?
    ```
+
    Expected: Returns `above_horizon` or `below_horizon`
 
 2. **List entities:**
-   ```
+
+   ```text
    List all lights in my home
    ```
+
    Expected: List of `light.*` entities with states
 
 3. **Read a sensor:**
-   ```
+
+   ```text
    What's the temperature in the living room?
    ```
+
    Expected: Current temperature from your sensor
 
 4. **Control a device:**
-   ```
+
+   ```text
    Turn on the hallway light at 50% brightness
    ```
+
    Expected: Light turns on, agent confirms
 
 5. **Query history:**
-   ```
+
+   ```text
    Show me the living room temperature over the last 24 hours
    ```
+
    Expected: Historical data points
 
 ### Troubleshooting Connection
 
 **"Connection refused" or "Cannot connect to HA":**
+
 - Verify `HA_URL` is correct and reachable: `curl http://your-ha:8123/api/`
 - Check HA is running: `systemctl status home-assistant@homeassistant` (if systemd)
 - Ensure opencode machine is on same network
 
 **"Invalid token" or "Unauthorized":**
+
 - Re-create the long-lived token in HA
 - Ensure no trailing whitespace in `.env.hass_mcp_voska`
 - Token must be for an existing HA user
 
 **"No Lovelace dashboards found":**
+
 - Only **storage-mode** dashboards are editable
 - YAML-mode dashboards must be edited directly
 - Check: HA → Settings → Dashboards → see which are "Storage" vs "YAML"
 
 **MCP server not starting:**
+
 - Check opencode logs for MCP startup errors
 - Verify `uv` is installed: `uv --version`
 - Test manually: `uvx hass-mcp --help`
 
 ## Architecture
 
-```
+```text
 ┌─────────────────┐     ┌─────────────────┐     ┌──────────────────┐
 │   opencode      │────►│  voska/hass-mcp │────►│  Home Assistant  │
 │   (agent)       │ MCP │  (uvx process)  │  WS │  (local network) │
@@ -260,9 +279,10 @@ After filling in the env file and restarting opencode, try these:
 ```
 
 **Key properties:**
+
 - MCP server runs as local process (no Docker)
 - Token stored in env file, read by MCP only
-- Agent never sees token — calls MCP tools
+- Agent never sees token - calls MCP tools
 - Skill guides *what* to write, MCP executes *how*
 
 ## Maintenance
@@ -298,18 +318,18 @@ If the token is compromised:
 
 **HA instance backups:** Use HA's built-in backup system (Settings → System → Backups)
 
-**Config backups:** The `.env.hass_mcp_voska` file is your responsibility — back it up securely.
+**Config backups:** The `.env.hass_mcp_voska` file is your responsibility - back it up securely.
 
 ## Related
 
-- [Investigation: Agentic AI and Home Assistant Integration](../investigations/agentic_ai_homeassistant_integration.md) — full survey of skills and MCP servers
-- [What an MCP server can be, and who can reach one](../investigations/mcp_server_entry_points_and_transports.md) — MCP architecture patterns
-- [voska/hass-mcp documentation](https://github.com/voska/hass-mcp) — upstream MCP server docs
-- [homeassistant-ai/skills](https://github.com/homeassistant-ai/skills) — best-practices skill source
+- [Investigation: Agentic AI and Home Assistant Integration](../investigations/agentic_ai_homeassistant_integration.md) - full survey of skills and MCP servers
+- [What an MCP server can be, and who can reach one](../investigations/mcp_server_entry_points_and_transports.md) - MCP architecture patterns
+- [voska/hass-mcp documentation](https://github.com/voska/hass-mcp) - upstream MCP server docs
+- [homeassistant-ai/skills](https://github.com/homeassistant-ai/skills) - best-practices skill source
 
 ## Changelog
 
-- **2026-11-24** — Initial blueprint, based on investigation findings
+- **2026-11-24** - Initial blueprint, based on investigation findings
   - Skill installed via akit (16 files rendered)
   - MCP config added to `opencode.jsonc`
   - Env file template created (`.env.hass_mcp_voska`)
