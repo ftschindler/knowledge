@@ -1,5 +1,5 @@
 ---
-type: investigation
+type: Investigation
 title: Agentic AI and Home Assistant Integration
 description: Survey of skills and MCP servers for connecting AI agents to Home Assistant, with security and architecture findings
 status: complete
@@ -22,36 +22,36 @@ references:
 - https://skills.sh/
 ---
 
-# Agentic AI and Home Assistant Integration
+## Agentic AI and Home Assistant Integration
 
-## Overview
+### Overview
 
-This investigation surveyed the landscape of skills and MCP servers for connecting AI agent harnesses (opencode, Claude Code, Cursor) to Home Assistant instances. The goal: full remote agent access to near all aspects of HA — reading states, controlling devices, editing automations, monitoring events in real-time.
+This investigation surveyed the landscape of skills and MCP servers for connecting AI agent harnesses (opencode, Claude Code, Cursor) to Home Assistant instances. The goal: full remote agent access to near all aspects of HA - reading states, controlling devices, editing automations, monitoring events in real-time.
 
 ## Methods Searched
 
-1. **skills.sh leaderboard** — `npx skills find home assistant`, `npx skills find homeassistant`, `npx skills find smart home`
-2. **GitHub MCP server search** — `homeassistant mcp server`, filtered by stars and recency
-3. **akit subscription** — attempted `akit add homeassistant-ai/skills`, succeeded despite no `.akit.yaml` in source
+1. **skills.sh leaderboard** - `npx skills find home assistant`, `npx skills find homeassistant`, `npx skills find smart home`
+2. **GitHub MCP server search** - `homeassistant mcp server`, filtered by stars and recency
+3. **akit subscription** - attempted `akit add homeassistant-ai/skills`, succeeded despite no `.akit.yaml` in source
 
 ## Findings
 
 ### Skills (skills.sh ecosystem)
 
 | Skill | Installs | Stars | Source | Capabilities |
-|-------|----------|-------|--------|--------------|
+| ------- | ---------- | ------- | -------- | -------------- |
 | **`homeassistant-ai/skills@home-assistant-best-practices`** | **9.6K** | **1k** | homeassistant-ai/skills | Native HA patterns, safe refactoring, dashboard design, AppDaemon, blueprints, backups |
 | `claude-office-skills@Home Assistant Automation` | 5.2K | - | claude-office-skills | Automation creation |
 | `balloob/llm-skills@home-assistant` | 267 | 4 | balloob (HA co-founder) | Connection setup, API reference (Python/Node.js) |
 | `anotb/homeassistant-skill@homeassistant-skill` | 153 | 7 | anotb | REST/WS workflows, works alongside MCP |
 | `bradsjm/hassio-addons@*` (7 skills) | 500-800 each | - | bradsjm | Addon-specific guides |
 
-**Key finding:** `homeassistant-ai/skills` is the only security-audited skill (Gen Agent Trust Hub, Socket, Snyk all pass). It teaches native HA constructs over templates — e.g., `condition: numeric_state` instead of `condition: template` — which HA validates at load time rather than failing silently at runtime.
+**Key finding:** `homeassistant-ai/skills` is the only security-audited skill (Gen Agent Trust Hub, Socket, Snyk all pass). It teaches native HA constructs over templates - e.g., `condition: numeric_state` instead of `condition: template` - which HA validates at load time rather than failing silently at runtime.
 
 ### MCP Servers (GitHub)
 
 | Server | Stars | Lang | Transports | Notable Capabilities |
-|--------|-------|------|------------|---------------------|
+| -------- | ------- | ------ | ------------ | --------------------- |
 | **`tevonsb/homeassistant-mcp`** | **574** | TypeScript | SSE | Add-on/HACS management, automation editing, real-time SSE updates |
 | **`voska/hass-mcp`** | **353** | Python | stdio, HTTP | **Lovelace editing** (live updates + backups), history/stats, guided conversations |
 | `robbrad/homeassistant-mcp` | 106 | Python | stdio | Basic control |
@@ -65,14 +65,14 @@ This investigation surveyed the landscape of skills and MCP servers for connecti
 
 **Three integration methods emerged:**
 
-1. **WebSocket API (primary)** — Persistent connection, real-time `subscribe_events`, `call_service`, `get_states`. Used by all MCP servers.
-2. **REST API (fallback)** — Stateless polling, `GET /api/states`, `POST /api/services/...`. Used by skills without MCP.
-3. **MCP Server (abstraction layer)** — Agent→MCP→HA, credentials stored once, can add rate limiting/logging.
+1. **WebSocket API (primary)** - Persistent connection, real-time `subscribe_events`, `call_service`, `get_states`. Used by all MCP servers.
+2. **REST API (fallback)** - Stateless polling, `GET /api/states`, `POST /api/services/...`. Used by skills without MCP.
+3. **MCP Server (abstraction layer)** - Agent→MCP→HA, credentials stored once, can add rate limiting/logging.
 
 **Security architectures:**
 
 | Pattern | Token Location | Agent Access | Exposure |
-|---------|---------------|--------------|----------|
+| --------- | --------------- | -------------- | ---------- |
 | Local LAN | MCP server env | Via MCP only | None (firewalled) |
 | HA Cloud | MCP server env | Via MCP + TLS tunnel | Nabu Casa encrypted |
 | VPN (Tailscale) | MCP server env | Via MCP + VPN | Zero-trust network |
@@ -82,17 +82,17 @@ This investigation surveyed the landscape of skills and MCP servers for connecti
 
 ### MCP Server Advantages
 
-- **Credential isolation** — HA token stored once in MCP env, never exposed to agent
-- **Rate limiting** — Can enforce call budgets per session
-- **Audit logging** — All agent actions logged at MCP layer
-- **Permission scoping** — Can restrict which services/tools are exposed
+- **Credential isolation** - HA token stored once in MCP env, never exposed to agent
+- **Rate limiting** - Can enforce call budgets per session
+- **Audit logging** - All agent actions logged at MCP layer
+- **Permission scoping** - Can restrict which services/tools are exposed
 
 ### Risks Identified
 
-1. **Long-lived tokens** — 10-year validity, full user permissions. Must be stored securely.
-2. **No built-in rate limiting** — HA API doesn't throttle; MCP must enforce.
-3. **Webhook security** — Webhook URLs are the only secret; if leaked, anyone can trigger.
-4. **Direct exposure** — Skills that connect directly put token in agent context.
+1. **Long-lived tokens** - 10-year validity, full user permissions. Must be stored securely.
+2. **No built-in rate limiting** - HA API doesn't throttle; MCP must enforce.
+3. **Webhook security** - Webhook URLs are the only secret; if leaked, anyone can trigger.
+4. **Direct exposure** - Skills that connect directly put token in agent context.
 
 ### Recommended Security Posture
 
@@ -104,7 +104,7 @@ This investigation surveyed the landscape of skills and MCP servers for connecti
 ## Capability Comparison
 
 | Capability | REST API | WebSocket | MCP Server |
-|------------|----------|-----------|------------|
+| ------------ | ---------- | ----------- | ------------ |
 | Read entity states | ✅ | ✅ | ✅ |
 | Control devices | ✅ | ✅ | ✅ |
 | Real-time events | ❌ | ✅ | ✅ |
@@ -133,12 +133,14 @@ Result: 16 files rendered to `/home/felix/.agents/skills/home-assistant-best-pra
 Both recommended MCP servers support Docker deployment:
 
 **voska/hass-mcp:**
+
 ```bash
 docker pull voska/hass-mcp:latest
 # Add to opencode.jsonc mcpServers config
 ```
 
 **tevonsb/homeassistant-mcp:**
+
 ```bash
 docker compose up -d  # from repo
 # Requires .env with HASS_HOST, HASS_TOKEN, HASS_SOCKET_URL
@@ -160,11 +162,11 @@ docker compose up -d  # from repo
    - 9.6K installs, security audited
    - Teaches native HA patterns (no templates where helpers exist)
    - Safe refactoring workflow
-   - Works alongside MCP — skill guides *what*, MCP executes *how*
+   - Works alongside MCP - skill guides *what*, MCP executes *how*
 
 ### Architecture
 
-```
+```text
 ┌─────────────────┐     ┌─────────────────┐     ┌──────────────────┐
 │   opencode      │────►│  voska/hass-mcp │────►│  Home Assistant  │
 │   (agent)       │ MCP │  (Docker, LAN)  │  WS │  (local network) │
@@ -179,7 +181,7 @@ docker compose up -d  # from repo
 ### Why This Combination
 
 | Need | Solution |
-|------|----------|
+| ------ | ---------- |
 | Real-time control | WebSocket via MCP |
 | Dashboard editing | voska Lovelace tools |
 | Best practices | homeassistant-ai skill |
@@ -188,16 +190,16 @@ docker compose up -d  # from repo
 
 ## Gaps Identified
 
-1. **No akit-native HA kit** — homeassistant-ai/skills uses skills.sh format, not `.akit.yaml`
-2. **No unified MCP standard** — 6+ incompatible MCP servers, no interoperability
-3. **Permission scoping** — HA tokens are all-or-nothing; no fine-grained agent permissions
-4. **Audit trail** — HA logs actions but doesn't attribute them to "agent" vs "user"
+1. **No akit-native HA kit** - homeassistant-ai/skills uses skills.sh format, not `.akit.yaml`
+2. **No unified MCP standard** - 6+ incompatible MCP servers, no interoperability
+3. **Permission scoping** - HA tokens are all-or-nothing; no fine-grained agent permissions
+4. **Audit trail** - HA logs actions but doesn't attribute them to "agent" vs "user"
 
 ## References
 
-- [homeassistant-ai/skills](https://github.com/homeassistant-ai/skills) — 1k stars, 9.6K installs
-- [voska/hass-mcp](https://github.com/voska/hass-mcp) — 353 stars, Lovelace editing
-- [tevonsb/homeassistant-mcp](https://github.com/tevonsb/homeassistant-mcp) — 574 stars, add-on mgmt
+- [homeassistant-ai/skills](https://github.com/homeassistant-ai/skills) - 1k stars, 9.6K installs
+- [voska/hass-mcp](https://github.com/voska/hass-mcp) - 353 stars, Lovelace editing
+- [tevonsb/homeassistant-mcp](https://github.com/tevonsb/homeassistant-mcp) - 574 stars, add-on mgmt
 - [HA WebSocket API](https://developers.home-assistant.io/docs/api/websocket/)
 - [HA REST API](https://developers.home-assistant.io/docs/api/rest/)
 - [skills.sh leaderboard](https://skills.sh/)
