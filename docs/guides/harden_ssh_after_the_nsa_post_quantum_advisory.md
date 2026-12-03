@@ -3,7 +3,8 @@ type: Guide
 title: Harden SSH after the NSA post-quantum advisory
 description: Moving SSH logins and an SSH server off 256-bit elliptic curves after the NSA's December
   2026 advisory, with ML-DSA keys where the server accepts them, RSA where it does not, one key pair
-  per service, and an sshd drop-in that refuses the rest.
+  per service, an sshd drop-in that refuses the rest, and client-side enforcement of post-quantum
+  key exchange.
 tags:
 - guide
 - ssh
@@ -15,7 +16,8 @@ status: stable
 stale_after: '2027-03-03'
 generated:
   by: opencode/claude-opus-5.5
-  at: '2026-12-03T17:30:00+01:00'
+  at: '2026-12-03T23:30:00+01:00'
+  note: Updated with client-side enforcement guidance and implementation notes from live hardening session.
 sources:
 - id: filippo
   resource: https://words.filippo.io/nsa-advisory/
@@ -311,3 +313,90 @@ SSH certificates signed by a CA need the CA key rotated as well. OpenSSH accepts
 
 The one thing this guide cannot settle is when each service adds ML-DSA. Re-running the
 `server-sig-algs` check from step 3 is how an RSA key gets replaced once it does.
+
+## Implementation notes {#implementation-notes}
+
+**On Arch Linux, the drop-in filename must come before `99-archlinux.conf`.** The file
+`/etc/ssh/sshd_config.d/50-post-quantum.conf` works; `50-pq.conf` also works. sshd uses the first
+value it reads for each keyword, so a later file cannot override an earlier one[^sshd-config].
+
+**The RSA host key must be at least 3072 bits.** Arch's default RSA host key is 3072 bits as of
+March 2024. If yours is smaller, regenerate it:
+
+```bash
+sudo ssh-keygen -t rsa -b 4096 -f /etc/ssh/ssh_host_rsa_key -N ""
+sudo systemctl restart sshd
+```
+
+**`WarnWeakCrypto` is a client option, not a server option.** It belongs in `~/.ssh/config`, not
+in `sshd_config.d`. The server's refusal of weak algorithms is enforced by the algorithm lists
+themselves.
+
+**Host key order in `known_hosts` affects which one the client chooses.** When a server offers
+multiple host keys, the client picks the first match from its `HostKeyAlgorithms` list that it
+has seen before. Running `ssh-keyscan` adds all offered keys; removing old Ed25519 entries with
+`ssh-keygen -R` and re-adding only the ML-DSA key ensures the client uses it.
+
+**Measured on 3 December 2026 on Arch Linux:**
+- OpenSSH 10.6p2 with ML-DSA support
+- Default host keys: Ed25519, ML-DSA-44/Ed25519, ECDSA, RSA (3072 bits)
+- Default `KexAlgorithms` already prefers `mlkem768x25519-sha256`
+- `PasswordAuthentication` defaults to `yes`; the drop-in sets it to `no`
+
+## 6\. Enforce post-quantum on outbound connections {#6-enforce-post-quantum-on-outbound-connections}
+
+After hardening the server, configure the client to refuse connections to servers that do not
+support post-quantum key exchange. This protects against harvest-now-decrypt-later attacks on
+your outbound traffic.
+
+Add a global default to `~/.ssh/config`:
+
+```text
+# Post-quantum preferences
+# RSA allowed as NSA stopgap during migration period
+Host *
+    HostKeyAlgorithms ssh-mldsa44-ed25519,rsa-sha2-512,rsa-sha2-256
+    PubkeyAcceptedAlgorithms ssh-mldsa44-ed25519,rsa-sha2-512,rsa-sha2-256
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
+    WarnWeakCrypto yes
+```
+
+What each line does:
+
+- **`KexAlgorithms`** restricts key exchange to post-quantum hybrids only. A server without
+  `mlkem768x25519-sha256` or `sntrup761x25519-sha512` cannot connect. This is the critical
+  setting for protecting against recorded traffic.
+- **`HostKeyAlgorithms`** prefers ML-DSA but allows RSA 4096 as a stopgap. The NSA names RSA
+  3072+ as acceptable for signatures during migration[^filippo]. Remove `rsa-sha2-*` once your
+  servers have ML-DSA host keys.
+- **`PubkeyAcceptedAlgorithms`** prefers ML-DSA for login keys but allows RSA. Your client
+  keys can be ML-DSA or RSA 4096; Ed25519 and ECDSA are refused.
+- **`WarnWeakCrypto yes`** warns if a server offers weak algorithms, even if the connection
+  succeeds.
+
+**Stricter mode:** To refuse any server without ML-DSA host keys (not recommended during
+migration):
+
+```text
+Host *
+    HostKeyAlgorithms ssh-mldsa44-ed25519
+    PubkeyAcceptedAlgorithms ssh-mldsa44-ed25519,rsa-sha2-512,rsa-sha2-256
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
+```
+
+This will fail against services like GitHub that support PQ key exchange but not yet ML-DSA
+host keys. Use per-host overrides for such services:
+
+```text
+Host github.com
+    HostKeyAlgorithms ssh-mldsa44-ed25519,rsa-sha2-512,rsa-sha2-256
+```
+
+Verify the configuration with a verbose connection:
+
+```bash
+ssh -v example.com exit 2>&1 | grep -E 'kex: algorithm|host key algorithm'
+```
+
+The output should show `kex: algorithm: mlkem768x25519-sha256` and ideally
+`kex: host key algorithm: ssh-mldsa44-ed25519`.
