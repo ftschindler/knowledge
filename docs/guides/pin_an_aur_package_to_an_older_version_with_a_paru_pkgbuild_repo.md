@@ -35,7 +35,8 @@ Editing the PKGBUILD by hand works once and then fights every refresh, because t
 still newer and the helper keeps offering it. A PKGBUILD repository does not, because paru treats
 the local copy as authoritative.
 
-Commands are as of paru 2.1.0 on Manjaro, driving an AUR clone of `virtualbox-ext-oracle`.
+Commands are as of paru 2.1.0 on Manjaro, driving an AUR clone of `virtualbox-ext-oracle`. The
+PKGBUILD repo mechanism that makes this possible is documented upstream.[^paru-pkgbuild-repo]
 
 ## What a PKGBUILD repo is, and what it is not
 
