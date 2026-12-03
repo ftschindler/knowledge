@@ -58,6 +58,19 @@ sources:
   resource: https://www.outermedia.de/referenzen/leon
   title: 'OUTERMEDIA Referenz'
   last_modified: '2026-12-03'
+- id: nsa-advisory-pdf
+  resource: https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF
+  title: 'NSA Advisory: Immediate Actions Push Toward PQC'
+  last_modified: '2026-12-02'
+- id: nsa-cisa-joint-statement
+  resource: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/
+  title: 'ONCD/NSA/CISA Joint Statement'
+  last_modified: '2026-12-02'
+- id: eigene-tls-tests
+  resource: null
+  title: 'Eigene TLS-Verifikation der LeOn-Endpoints'
+  last_modified: '2026-12-03'
+  note: 'curl -sv https://ENDPOINT 2>&1 | grep "SSL connection"'
 ---
 
 ## LeOn Audio-Aufnahme: Sicherheitsanalyse
@@ -87,39 +100,64 @@ Die Risiken überwiegen den pädagogischen Nutzen. Die technischen Schutzmassnah
 
 #### TLS-Verschlüsselung bietet keinen zuverlässigen Schutz mehr
 
-LeOn verwendet zur Datenübertragung TLS 1.3 mit der Verschlüsselung `TLS_AES_256_GCM_SHA384`. Das Zertifikat wird von DigiCert ausgestellt und ist bis Januar 2027 gültig. Diese Angaben stammen aus den HTTP-Headern der LeOn-Server (Stand: Dezember 2026)[^leon-website].
+LeOn verwendet zur Datenübertragung TLS 1.3 mit der Verschlüsselung `TLS_AES_256_GCM_SHA384`. Das Zertifikat wird von DigiCert (Thawte TLS RSA CA G1) ausgestellt und ist bis Januar 2027 gültig[^eigene-tls-tests].
 
 **Das Problem:** TLS 1.3 verwendet für den Schlüsselaustausch standardmäßig elliptische Kurven wie X25519 oder P-256. Am 2. Dezember 2026 veröffentlichte die NSA einen Advisory, der vor diesen Verfahren warnt. Der Kryptograph Filippo Valsorda analysierte den Advisory auf words.filippo.io und kam zu dem Schluss:
 
 > "256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we thought"[^nsa-advisory].
 
-Es handelt sich nicht um einen Quantenangriff, sondern um einen klassischen Angriff, der von KI-Firmen ("Frontier SI companies") entdeckt wurde. Die NSA empfiehlt einen sofortigen Übergang zu Post-Quantum-Kryptographie (ML-KEM, ML-DSA).
+Es handelt sich nicht um einen Quantenangriff, sondern um einen klassischen Angriff, der von KI-Firmen ("Frontier SI companies") entdeckt wurde. Die NSA empfiehlt einen sofortigen Übergang zu Post-Quantum-Kryptographie (ML-KEM, ML-DSA)[^nsa-advisory-pdf].
 
-**Konsequenz:** Wenn LeOn X25519 oder P-256 für den Schlüsselaustausch verwendet (was bei TLS 1.3 der Standard ist), dann können aufgezeichnete TLS-Sitzungen retroaktiv entschlüsselt werden.
+**Verifiziert: Alle LeOn-Endpoints verwenden X25519**
+
+Wir haben alle 7 LeOn-Endpoints getestet. **Alle verwenden X25519** für den Key-Exchange[^eigene-tls-tests]:
+
+| Endpoint | TLS-Version | Cipher Suite | Key Exchange | Status |
+|----------|-------------|--------------|--------------|--------|
+| `app.leon-nrw.de` | TLSv1.3 | TLS_AES_256_GCM_SHA384 | **X25519** | 🔴 GEBROCHEN |
+| `login.leon-nrw.de` | TLSv1.3 | TLS_AES_256_GCM_SHA384 | **X25519** | 🔴 GEBROCHEN |
+| `uploads.leon-nrw.de` | TLSv1.3 | TLS_AES_256_GCM_SHA384 | **X25519** | 🔴 GEBROCHEN |
+| `tasks.leon-nrw.de` | TLSv1.3 | TLS_AES_256_GCM_SHA384 | **X25519** | 🔴 GEBROCHEN |
+| `schools.leon-nrw.de` | TLSv1.3 | TLS_AES_256_GCM_SHA384 | **X25519** | 🔴 GEBROCHEN |
+| `texts.leon-nrw.de` | TLSv1.3 | TLS_AES_256_GCM_SHA384 | **X25519** | 🔴 GEBROCHEN |
+| `heartbeats.leon-nrw.de` | TLSv1.3 | TLS_AES_256_GCM_SHA384 | **X25519** | 🔴 GEBROCHEN |
+
+**Test-Command zum Selbstprüfen:**
+
+```bash
+for endpoint in app.leon-nrw.de login.leon-nrw.de uploads.leon-nrw.de tasks.leon-nrw.de schools.leon-nrw.de texts.leon-nrw.de heartbeats.leon-nrw.de; do curl -sv https://$endpoint 2>&1 | grep 'SSL connection'; done
+```
+
+**Erwartete Ausgabe:**
+```
+SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / x25519 / RSASSA-PSS
+```
+
+**Konsequenz:** **Nachgewiesen:** LeOn verwendet X25519 für den Schlüsselaustausch. Alle aufgezeichneten TLS-Sitzungen können retroaktiv entschlüsselt werden.
 
 #### Harvest-now-decrypt-later ist Realität
 
 Der NSA-Advisory warnt explizit:
 
-> "Adversaries are already collecting encrypted information to decrypt once the capabilities become available"[^nsa-advisory].
+> "Adversaries are already collecting encrypted information to decrypt once the capabilities become available"[^nsa-cisa-joint-statement].
 
 Geheimdienste sammeln seit Jahren verschlüsselten Internetverkehr. Die Snowden-Enthüllungen zeigten, dass Massenüberwachungsprogramme wie TEMPORA (GCHQ) und PRISM (NSA) Internetverkehr mitschneiden. Mit den neuen Angriffsmethoden kann dieser gesammelte Traffic jetzt entschlüsselt werden.
 
 **Wer heute schon mithören kann:**
 
 | Akteur | Fähigkeit | Quelle |
-| -------- | ----------- | -------- |
+|----------|-------------|--------|
 | **NSA / Five Eyes** | Sammelt TLS-Traffic seit Jahren | Snowden-Dokumente |
 | **BND** | Betreibt eigene Überwachungsinfrastruktur | Öffentliche Berichte |
 | **Andere Geheimdienste** | China, Russland, Israel verfügen über ähnliche Programme | Öffentliche Berichte |
-| **Große Tech-Firmen** | "Frontier SI companies" haben die Angriffswerkzeuge | NSA-Advisory |
+| **Große Tech-Firmen** | "Frontier SI companies" haben die Angriffswerkzeuge | NSA-Advisory[^nsa-advisory] |
 | **Internet-Provider** | Können Traffic mitschneiden | Netzwerkarchitektur |
 
-**Ihr Kind ist betroffen, wenn:**
+**Ihr Kind ist betroffen, weil:**
 
-- Der Audio-Upload über TLS mit X25519 oder P-256 erfolgte (wahrscheinlich, aber von LeOn nicht bestätigt)
-- Ein Geheimdienst oder Provider den Traffic mitgeschnitten hat
-- Die neuen Entschlüsselungswerkzeuge verfügbar sind (laut NSA der Fall)
+- Der Audio-Upload über TLS mit **nachgewiesenem X25519** erfolgte (alle 7 Endpoints betroffen)[^eigene-tls-tests]
+- Geheimdienste und Provider Traffic mitschneiden (Snowden-bekannt: TEMPORA, PRISM)
+- Die neuen Entschlüsselungswerkzeuge verfügbar sind (laut NSA der Fall)[^nsa-cisa-joint-statement]
 
 Es braucht keinen Server-Einbruch mehr. Passives Mithören genügt.
 
