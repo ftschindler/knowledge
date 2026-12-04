@@ -198,7 +198,7 @@ Stimmen sind biometrische Merkmale, vergleichbar mit Fingerabdrücken. Datenbank
 
 **Langzeit-Risiko:** Auch wenn Sie die Einwilligung widerrufen, bleiben geklonte Stimmen oder biometrische Profile in Datenbanken Dritter erhalten.
 
-### Ungeklärte Fragen zur Audio-Verarbeitung
+### Offene Fragen zur Audio-Verarbeitung
 
 #### Welches Speech-to-Text-Modell wird verwendet?
 
@@ -206,7 +206,7 @@ Laut FAQ auf leon-nrw.de:
 
 > "Im Rahmen von LeOn soll in den nächsten Monaten maschinelles Lernen eingesetzt werden, um die Leseflüssigkeit der Leseproben der Schülerinnen und Schüler einzuschätzen. Konkret bedeutet dies, dass die Leseprobe zu Text umgewandelt wird."[^leon-faq]
 
-**Nicht dokumentiert ist:**
+**In den verfügbaren Dokumenten nicht genannt:**
 
 - Welches ASR-Modell (Automatic Speech Recognition) zum Einsatz kommt
 - Ob es sich um eine Eigenentwicklung der TU Chemnitz handelt
@@ -215,11 +215,11 @@ Laut FAQ auf leon-nrw.de:
 
 #### Wo findet die Transkription statt?
 
-Die Datenschutzerklärung besagt, dass Audio-Daten auf Servern in Deutschland gespeichert werden[^leon-datenschutz]. **Unklar bleibt, ob:**
+Die Datenschutzerklärung besagt, dass Audio-Daten auf Servern in Deutschland gespeichert werden[^leon-datenschutz]. **Aus den Dokumenten geht nicht hervor:**
 
-- Die Speech-to-Text-Umwandlung auf denselben Servern erfolgt
-- Die Daten für die Verarbeitung an Dritte weitergegeben werden
-- Bei Nutzung einer Cloud-API Daten Deutschland verlassen
+- Ob die Speech-to-Text-Umwandlung auf denselben Servern erfolgt
+- Ob die Daten für die Verarbeitung an Dritte weitergegeben werden
+- Ob bei Nutzung einer Cloud-API Daten Deutschland verlassen
 
 Die AVV erwähnt Atlassian Pty Ltd (Sydney, Australien) als Unterauftragsverarbeiter für den Service Desk. Das zeigt: Drittland-Übermittlungen sind im System vorgesehen[^leon-unterauftragsverarbeiter].
 
@@ -229,7 +229,7 @@ Laut FAQ:
 
 > "Ein Teil der Daten wird genutzt werden, um ein lokales Modell zu trainieren. Das Modell wird dann nur für genau diesen Zweck und zwar im Rahmen von Schul-Software eingesetzt."[^leon-faq]
 
-**Der Begriff "lokales Modell" ist nicht definiert.** Es könnte bedeuten:
+**Der Begriff "lokales Modell" ist in den Dokumenten nicht definiert.** Es könnte bedeuten:
 
 - Lokal auf Servern von Outermedia
 - Lokal bei der TU Chemnitz
@@ -272,21 +272,17 @@ Die Einwilligungserklärung erwähnt diese Problematik nicht. Sie besagt ledigli
 
 Von "Training", "Modell" oder "nicht widerrufbarer Verarbeitung" steht nichts darin.
 
-### Fehlende Transparenz bei kritischen Punkten
+### Offene technische Fragen
 
-#### Diese Fragen beantwortet LeOn nicht
+Folgende technische Details sind in den verfügbaren Dokumenten nicht spezifiziert:
 
-Trotz mehrfacher Durchsicht aller verfügbaren Dokumente bleiben folgende Fragen offen:
-
-1. **Welcher TLS-Key-Exchange-Algorithmus wird verwendet?** (X25519? P-256? P-384?)
+1. **Welcher TLS-Key-Exchange-Algorithmus wird verwendet?** (Unsere Tests zeigen X25519, aber offiziell nicht bestätigt)
 2. **Plant LeOn die Umstellung auf Post-Quantum-Kryptographie?** (ML-KEM, ML-DSA)
 3. **Welches Speech-to-Text-Modell kommt zum Einsatz?**
 4. **Wo findet die Transkription statt?** (Nur deutsche Server?)
 5. **Handelt es sich um Deep Learning?** (Und damit: irreversible Verarbeitung?)
 6. **Ist das ML-Modell adaptiv?** (Lernt es kontinuierlich nach?)
 7. **Gibt es eine wissenschaftliche Publikation zur ML-Architektur?**
-
-Auf Anfrage an <support@leon-nrw.de> sollten Erziehungsberechtigte diese Informationen einfordern.
 
 ### Zusammenfassung: Die Risiko-Nutzen-Rechnung
 
