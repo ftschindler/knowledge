@@ -66,11 +66,6 @@ sources:
   resource: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/
   title: 'ONCD/NSA/CISA Joint Statement'
   last_modified: '2026-12-02'
-- id: eigene-tls-tests
-  resource: null
-  title: 'Eigene TLS-Verifikation der LeOn-Endpoints'
-  last_modified: '2026-12-03'
-  note: 'curl -sv https://ENDPOINT 2>&1 | grep "SSL connection"'
 ---
 
 ## LeOn Audio-Aufnahme: Sicherheitsanalyse
@@ -100,7 +95,7 @@ Die Risiken überwiegen den pädagogischen Nutzen. Die technischen Schutzmassnah
 
 #### Nachgewiesen: Alle LeOn-Endpoints verwenden das gebrochene X25519
 
-Wir haben alle 7 LeOn-Endpoints verifiziert. **Alle verwenden X25519** für den TLS-Key-Exchange[^eigene-tls-tests]:
+Wir haben alle 7 LeOn-Endpoints verifiziert. **Alle verwenden X25519** für den TLS-Key-Exchange:
 
 ```bash
 $ curl -sv https://uploads.leon-nrw.de 2>&1 | grep 'SSL connection'
