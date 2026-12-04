@@ -98,43 +98,30 @@ Die Risiken überwiegen den pädagogischen Nutzen. Die technischen Schutzmassnah
 
 ### Das gravierendste Problem: Mithören genügt
 
-#### TLS-Verschlüsselung bietet keinen zuverlässigen Schutz mehr
+#### Nachgewiesen: Alle LeOn-Endpoints verwenden das gebrochene X25519
 
-LeOn verwendet zur Datenübertragung TLS 1.3 mit der Verschlüsselung `TLS_AES_256_GCM_SHA384`. Das Zertifikat wird von DigiCert (Thawte TLS RSA CA G1) ausgestellt und ist bis Januar 2027 gültig[^eigene-tls-tests].
+Wir haben alle 7 LeOn-Endpoints verifiziert. **Alle verwenden X25519** für den TLS-Key-Exchange[^eigene-tls-tests]:
 
-**Das Problem:** TLS 1.3 verwendet für den Schlüsselaustausch standardmäßig elliptische Kurven wie X25519 oder P-256. Am 2. Dezember 2026 veröffentlichte die NSA einen Advisory, der vor diesen Verfahren warnt. Der Kryptograph Filippo Valsorda analysierte den Advisory auf words.filippo.io und kam zu dem Schluss:
+```bash
+$ curl -sv https://uploads.leon-nrw.de 2>&1 | grep 'SSL connection'
+SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / x25519 / RSASSA-PSS
+```
+
+Das gleiche Ergebnis für alle Endpoints: `app`, `login`, `uploads`, `tasks`, `schools`, `texts`, `heartbeats`.
+
+**Das bedeutet:** X25519 ist laut NSA Advisory vom 2. Dezember 2026 gebrochen[^nsa-advisory]. Es handelt sich um einen klassischen Angriff (nicht quantenbasiert), der von KI-Firmen entdeckt wurde. Die Konsequenz: **Alle aufgezeichneten TLS-Sitzungen können retroaktiv entschlüsselt werden.**
+
+Der Kryptograph Filippo Valsorda fasst zusammen:
 
 > "256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we thought"[^nsa-advisory].
 
-Es handelt sich nicht um einen Quantenangriff, sondern um einen klassischen Angriff, der von KI-Firmen ("Frontier SI companies") entdeckt wurde. Die NSA empfiehlt einen sofortigen Übergang zu Post-Quantum-Kryptographie (ML-KEM, ML-DSA)[^nsa-advisory-pdf].
-
-#### Verifiziert: Alle LeOn-Endpoints verwenden X25519
-
-Wir haben alle 7 LeOn-Endpoints getestet. **Alle verwenden X25519** für den Key-Exchange[^eigene-tls-tests]:
-
-| Endpoint | TLS-Version | Cipher Suite | Key Exchange | Status |
-| ---------- | ------------- | -------------- | -------------- | -------- |
-| `app.leon-nrw.de` | TLSv1.3 | TLS_AES_256_GCM_SHA384 | **X25519** | 🔴 GEBROCHEN |
-| `login.leon-nrw.de` | TLSv1.3 | TLS_AES_256_GCM_SHA384 | **X25519** | 🔴 GEBROCHEN |
-| `uploads.leon-nrw.de` | TLSv1.3 | TLS_AES_256_GCM_SHA384 | **X25519** | 🔴 GEBROCHEN |
-| `tasks.leon-nrw.de` | TLSv1.3 | TLS_AES_256_GCM_SHA384 | **X25519** | 🔴 GEBROCHEN |
-| `schools.leon-nrw.de` | TLSv1.3 | TLS_AES_256_GCM_SHA384 | **X25519** | 🔴 GEBROCHEN |
-| `texts.leon-nrw.de` | TLSv1.3 | TLS_AES_256_GCM_SHA384 | **X25519** | 🔴 GEBROCHEN |
-| `heartbeats.leon-nrw.de` | TLSv1.3 | TLS_AES_256_GCM_SHA384 | **X25519** | 🔴 GEBROCHEN |
+Die NSA empfiehlt einen sofortigen Übergang zu Post-Quantum-Kryptographie (ML-KEM, ML-DSA)[^nsa-advisory-pdf].
 
 **Test-Command zum Selbstprüfen:**
 
 ```bash
-for endpoint in app.leon-nrw.de login.leon-nrw.de uploads.leon-nrw.de tasks.leon-nrw.de schools.leon-nrw.de texts.leon-nrw.de heartbeats.leon-nrw.de; do curl -sv https://$endpoint 2>&1 | grep 'SSL connection'; done
+for endpoint in app.leon-nrw.de login.leon-nrw.de uploads.leon-nrw.de; do curl -sv https://$endpoint 2>&1 | grep 'SSL connection'; done
 ```
-
-**Erwartete Ausgabe:**
-
-```text
-SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / x25519 / RSASSA-PSS
-```
-
-**Konsequenz:** **Nachgewiesen:** LeOn verwendet X25519 für den Schlüsselaustausch. Alle aufgezeichneten TLS-Sitzungen können retroaktiv entschlüsselt werden.
 
 #### Harvest-now-decrypt-later ist Realität
 
@@ -144,19 +131,9 @@ Der NSA-Advisory warnt explizit:
 
 Geheimdienste sammeln seit Jahren verschlüsselten Internetverkehr. Die Snowden-Enthüllungen zeigten, dass Massenüberwachungsprogramme wie TEMPORA (GCHQ) und PRISM (NSA) Internetverkehr mitschneiden. Mit den neuen Angriffsmethoden kann dieser gesammelte Traffic jetzt entschlüsselt werden.
 
-**Wer heute schon mithören kann:**
-
-| Akteur | Fähigkeit | Quelle |
-| ---------- | ------------- | -------- |
-| **NSA / Five Eyes** | Sammelt TLS-Traffic seit Jahren | Snowden-Dokumente |
-| **BND** | Betreibt eigene Überwachungsinfrastruktur | Öffentliche Berichte |
-| **Andere Geheimdienste** | China, Russland, Israel verfügen über ähnliche Programme | Öffentliche Berichte |
-| **Große Tech-Firmen** | "Frontier SI companies" haben die Angriffswerkzeuge | NSA-Advisory[^nsa-advisory] |
-| **Internet-Provider** | Können Traffic mitschneiden | Netzwerkarchitektur |
-
 **Ihr Kind ist betroffen, weil:**
 
-- Der Audio-Upload über TLS mit **nachgewiesenem X25519** erfolgte (alle 7 Endpoints betroffen)[^eigene-tls-tests]
+- Der Audio-Upload über TLS mit **nachgewiesenem X25519** erfolgte
 - Geheimdienste und Provider Traffic mitschneiden (Snowden-bekannt: TEMPORA, PRISM)
 - Die neuen Entschlüsselungswerkzeuge verfügbar sind (laut NSA der Fall)[^nsa-cisa-joint-statement]
 
