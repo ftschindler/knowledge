@@ -24,3 +24,4 @@ docs/blog/
 
 # Randomised dev-server port, picked once per clone
 .serve-port
+chromium/
