@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-06
+
+- add finding, "mmc0 errors before the LUKS unlock come from the SD reader, not the disk"
+- link the new finding from "Lenovo ThinkPad X390 Yoga"
+
 ## 2026-12-04
 
 - rewrite guide, "Harden SSH after the NSA post-quantum advisory", as ten ordered steps

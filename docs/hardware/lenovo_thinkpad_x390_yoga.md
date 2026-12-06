@@ -99,3 +99,9 @@ part on the PCI bus, no modprobe blacklist to maintain, and no mode-switching to
 EnvyControl needed. The x16 bridge at `00:01.0` is present but empty, which is the normal
 state for a ThinkPad that was not ordered with a dGPU and not the sign of a device removed at
 boot.
+
+## The SD reader fails under kernel 6.18
+
+The GL9750 SD host at `02:00.0` fails its D3hot to D0 transition at boot and on every resume
+under kernel 6.18, and is blacklisted for now. The evidence and the re-enable steps are in
+[the finding](../findings/20261206_mmc0_errors_before_the_luks_unlock_come_from_the_sd_reader_not_the_disk.md).
