@@ -22,6 +22,7 @@ And the subject lives in the tags rather than in a directory, per
 
 ### December
 
+- 2026-12-10: [A gapless audio CD fails at the first track boundary under cdrecord](20261210_a_gapless_audio_cd_fails_at_the_first_track_boundary_under_cdrecord.md) - a forced SAO burn that dies on a zero-length pregap, a cdrdao that hangs on its progress socket, and the cdrskin pregap setting that works
 - 2026-12-06: [mmc0 errors before the LUKS unlock come from the SD reader, not the disk](20261206_mmc0_errors_before_the_luks_unlock_come_from_the_sd_reader_not_the_disk.md) - a PCIe card reader that stops answering on kernel 6.18, register dumps that read all ones, and the blacklist that keeps it out of the boot log
 - 2026-12-03: [Plasma on Wayland freezes after an i915 GPU hang, whilst a call carries on](20261203_plasma_on_wayland_freezes_after_an_i915_gpu_hang_whilst_audio_carries_on.md) - a desktop that never recovers from a GPU reset, no TTY because the compositor owns the keyboard, and what to catch before rebooting
 

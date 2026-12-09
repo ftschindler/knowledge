@@ -22,3 +22,4 @@ Conventions:
 - [Cap the Docker build cache on rootless Docker](cap_the_docker_build_cache_on_rootless_docker.md) - one daemon.json setting in the user's config rather than /etc, and the buildx check that proves it was read
 - [Move an Alder Lake GPU from i915 to xe](move_an_alder_lake_gpu_from_i915_to_xe.md) - a GRUB entry booted once to test it, then xe for every entry and a hand-written one kept for i915
 - [Harden SSH after the NSA post-quantum advisory](harden_ssh_after_the_nsa_post_quantum_advisory.md) - ten steps that replace keys, known hosts and algorithms on one machine in an order that never locks it out, with rules that keep passphrases out of an agent's session
+- [Write a gapless audio CD with cdrskin](write_a_gapless_audio_cd_with_cdrskin.md) - decode to WAV, set the pregap to zero, burn in SAO, then prove it with a TOC read and an optical read

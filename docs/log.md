@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-10
+
+- add hardware, "Pioneer BD-RW BDR-XD05"
+- add finding, "A gapless audio CD fails at the first track boundary under cdrecord"
+- add guide, "Write a gapless audio CD with cdrskin"
+- link the new finding and guide from "Pioneer BD-RW BDR-XD05"
+
 ## 2026-12-06
 
 - add finding, "mmc0 errors before the LUKS unlock come from the SD reader, not the disk"
