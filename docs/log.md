@@ -2,6 +2,9 @@
 
 ## 2026-12-10
 
+- add finding, "The xe driver freezes the whole machine where i915 froze only Plasma"
+- link the new finding from "Move an Alder Lake GPU from i915 to xe" and "Dell Precision 5470"
+
 - add investigation, "German umlauts on Plasma Wayland"
 - add hardware, "Pioneer BD-RW BDR-XD05"
 - add finding, "A gapless audio CD fails at the first track boundary under cdrecord"

@@ -88,3 +88,5 @@ between Plasma, Mesa and i915. Going back to X11 to tell those apart is not avai
 Plasma 6.8 no longer ships an X11 session. Running the GPU on the newer `xe` driver instead is the
 remaining way to take i915 out of the picture:
 [Move an Alder Lake GPU from i915 to xe](../guides/move_an_alder_lake_gpu_from_i915_to_xe.md).
+On this machine that made things worse:
+[the xe driver froze the whole machine where i915 froze only Plasma](20261210_the_xe_driver_freezes_the_whole_machine_where_i915_froze_only_plasma.md).

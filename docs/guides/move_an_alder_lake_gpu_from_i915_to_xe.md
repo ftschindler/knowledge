@@ -21,6 +21,9 @@ Intel's `xe` driver can run Alder Lake graphics, but only when forced, and only 
 support. The reason to try it is to take i915 out of a fault such as
 [Plasma freezing after an i915 GPU hang](../findings/20261203_plasma_on_wayland_freezes_after_an_i915_gpu_hang_whilst_audio_carries_on.md).
 The cost is new bugs of its own, in suspend, docking or video decoding.
+On this machine it went further than that:
+[the xe driver froze the whole machine where i915 froze only Plasma](../findings/20261210_the_xe_driver_freezes_the_whole_machine_where_i915_froze_only_plasma.md),
+and it went back to i915 a week later.
 
 This is written for a [Dell Precision 5470](../hardware/dell_precision_5470.md) on Manjaro: GRUB
 with `GRUB_DEFAULT=saved` and `GRUB_SAVEDEFAULT=true`, an encrypted root, kernel 6.18 with
