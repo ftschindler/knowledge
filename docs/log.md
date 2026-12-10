@@ -2,6 +2,7 @@
 
 ## 2026-12-10
 
+- add investigation, "German umlauts on Plasma Wayland"
 - add hardware, "Pioneer BD-RW BDR-XD05"
 - add finding, "A gapless audio CD fails at the first track boundary under cdrecord"
 - add guide, "Write a gapless audio CD with cdrskin"

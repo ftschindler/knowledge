@@ -24,3 +24,4 @@ date. Where an investigation deliberately stops short of choosing, it says so.
 - [Type annotations for a Python library: the options](type_annotation_options_for_a_python_library.md) - the syntax, checker and strictness choices a typing pull request makes without naming, with one from pyMOR placed among them
 - [Agentic AI and Home Assistant Integration](agentic_ai_homeassistant_integration.md) - survey of skills and MCP servers for connecting AI agents to Home Assistant, with security and architecture findings
 - [LeOn Audio-Aufnahme: Sicherheitsanalyse](leon_audio_security_analysis.md) - Technische Analyse der LeOn-App Audio-Aufzeichnungen mit Fokus auf TLS-Sicherheit, ML-Training und Voice-Cloning-Risiken nach dem NSA-Advisory vom 2. Dezember 2026
+- [German umlauts on Plasma Wayland](german_umlauts_on_plasma_wayland.md) - carrying an xmodmap setup past X11, and why keyd matches it where the compose key does not
