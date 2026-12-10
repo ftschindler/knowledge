@@ -12,6 +12,8 @@
 
 - add finding, "mmc0 errors before the LUKS unlock come from the SD reader, not the disk"
 - link the new finding from "Lenovo ThinkPad X390 Yoga"
+- add decision, "Managing laptop power with power-profiles-daemon instead of TLP"
+- link the new decision from "Dell Precision 5470"
 
 ## 2026-12-04
 

@@ -110,6 +110,14 @@ systemd[1]: nvidia-hibernate.service: Skipped due to 'exec-condition'.
 That line sits close enough to the sleep transition to look relevant when reading a journal for
 something else, and on this machine it is noise.
 
+## Power profiles come from power-profiles-daemon
+
+The firmware offers four fan and power profiles through `platform_profile`: `cool`, `quiet`,
+`balanced` and `performance`. power-profiles-daemon sets it from Plasma's three-way switch, and
+nothing changes the profile on its own when the charger goes in. TLP was here before it,
+and why it went is
+[a decision of its own](../decisions/managing_laptop_power_with_power_profiles_daemon_instead_of_tlp.md).
+
 ## Findings related to this machine
 
 - [Bluetooth A2DP fails with Protocol not available after resume](../findings/20260928_bluetooth_a2dp_fails_with_protocol_not_available_after_resume.md), which is a logind bookkeeping problem rather than a Bluetooth one, and survives a hibernate cycle on this machine specifically because hibernation works
