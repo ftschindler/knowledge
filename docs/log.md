@@ -5,6 +5,8 @@
 - add blueprint, "Running a server background job as an unprivileged systemd timer"
 - add principle, "A secret's security is its weakest live copy, not its strongest store"
 - add tool page, "Freehand", as a draft
+- add finding, "Freehand cannot use its Responses provider against OVH AI Endpoints"
+- link the new finding from "Freehand"
 
 ## 2026-12-10
 

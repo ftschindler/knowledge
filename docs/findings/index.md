@@ -22,6 +22,7 @@ And the subject lives in the tags rather than in a directory, per
 
 ### December
 
+- 2026-12-15: [Freehand cannot use its Responses provider against OVH AI Endpoints](20261215_freehand_cannot_use_its_responses_provider_against_ovh_ai_endpoints.md) - two fields Freehand always sends that OVH refuses, the Chat Completions provider that works instead, and the DeepSeek effort field that fails separately
 - 2026-12-10: [The xe driver freezes the whole machine where i915 froze only Plasma](20261210_the_xe_driver_freezes_the_whole_machine_where_i915_froze_only_plasma.md) - a week of render-engine resets, then a lockup with kernel text over the screen and nothing in the journal, and the move back to i915
 - 2026-12-10: [A gapless audio CD fails at the first track boundary under cdrecord](20261210_a_gapless_audio_cd_fails_at_the_first_track_boundary_under_cdrecord.md) - a forced SAO burn that dies on a zero-length pregap, a cdrdao that hangs on its progress socket, and the cdrskin pregap setting that works
 - 2026-12-06: [mmc0 errors before the LUKS unlock come from the SD reader, not the disk](20261206_mmc0_errors_before_the_luks_unlock_come_from_the_sd_reader_not_the_disk.md) - a PCIe card reader that stops answering on kernel 6.18, register dumps that read all ones, and the blacklist that keeps it out of the boot log

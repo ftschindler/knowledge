@@ -80,6 +80,16 @@ README lists Anthropic, GitHub Copilot (experimental), Amazon Bedrock, Azure Ope
 any OpenAI-compatible Chat Completions endpoint and a gateway such as LiteLLM. `/model`
 switches model and provider inside a running session.
 
+## Against an OpenAI-compatible endpoint
+
+The default provider is `openai-responses`, and against a compatible endpoint that is the wrong
+half of OpenAI's API surface. OVH AI Endpoints refuses every Freehand Responses call over a field
+Freehand always sends, so the usable path is `openai-chat` plus an `api_key_env` naming the key,
+since Freehand will not hand `OPENAI_API_KEY` to an address that is not OpenAI's. The model that
+works there is `Qwen3.5-397B-A17B`; `DeepSeek-V4.1-Flash-1017` fails on a separate effort field.
+The configuration, the refusals and the meter's blind spot for OVH model names are the subject of
+[a finding on running it this way](../findings/20261215_freehand_cannot_use_its_responses_provider_against_ovh_ai_endpoints.md).
+
 ## The benchmark claim, and where it stops
 
 Five benchmarks across three model families, eleven settings: the README reports the highest
