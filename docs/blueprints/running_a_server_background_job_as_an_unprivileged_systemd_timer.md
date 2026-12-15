@@ -83,19 +83,23 @@ read the secret and pass it on the command line or through a file in `/tmp`; see
 [a secret's security is its weakest live copy](../principles/a_secrets_security_is_its_weakest_live_copy.md),
 which is the trap this part is easy to think it has escaped and has not.
 
-**A timer that fires, and a supervisor that owns the backoff.** The unit is a one-shot run
-driven by a timer; it exits when the work is done. Retry policy is not in the job body and not
-in an always-restart loop, but in the service manager's start limit, so a persistent failure
-backs off instead of hammering the upstream every few seconds.
+**A timer that fires, and the service manager that owns the backoff.** The unit is a one-shot
+run driven by a timer; it exits when the work is done, and on failure it is retried by the
+manager with a growing gap rather than an always-restart loop.
 
 ```ini
 # jobuser.service
 [Unit]
 OnFailure=jobuser-notify.service
-StartLimitIntervalSec=1h
-StartLimitBurst=5
+# 0 disables the start limit. It counts successful starts too, so any burst
+# limit trips on healthy cadence (see the trap below).
+StartLimitIntervalSec=0
 [Service]
 Type=oneshot
+Restart=on-failure
+RestartSec=5s
+RestartSteps=20
+RestartMaxDelaySec=1h
 ```
 
 ```ini
@@ -105,12 +109,37 @@ OnBootSec=2min
 OnUnitInactiveSec=5min
 ```
 
-Five failed runs in an hour and the manager stops starting the unit until the window rolls over,
-then `OnFailure=` sends one message and the retry stops. A wrong credential fails the backoff,
-not the loop. There are two philosophies available and they are mutually exclusive: this
-stop-after-a-burst shape, or `Restart=on-failure` with `RestartSteps=`/`RestartMaxDelaySec=`
-for retry-forever with growing gaps. Pick one; do not have an always-restart service *and* a
-timer.
+A successful run leaves the unit inactive until the timer fires it again; only a failed run
+restarts, and the gap doubles from `RestartSec` up to `RestartMaxDelaySec`, so a persistent
+failure backs off to hourly instead of hammering the upstream every few seconds.
+
+**The trap this blueprint exists partly to record: a start limit is not a failure limit.** A
+`StartLimitBurst` counts every start, and a five-minute timer starts the unit twelve times an
+hour whether each run succeeded or not. A burst of five therefore trips after twenty-five
+minutes of *healthy* operation, the unit enters `failed`, and it refuses every timer tick until
+the window rolls over - mail still arrives, but in hour-spaced bursts, which reads as "slow"
+rather than "broken" and hides itself. Backoff belongs in `Restart=`, which only sees failures;
+a start limit belongs nowhere near a fixed-cadence timer.
+
+**And `OnFailure=` fires per attempt, not per incident.** Under `Restart=on-failure`, every
+failed attempt triggers the failure unit, so a naive notifier mails once per retry - observed at
+five messages in twenty seconds. Give the notifier its own throttle, which is the one place a
+start limit is the right tool because counting successful notifications is exactly what
+throttling means:
+
+```ini
+# jobuser-notify.service
+[Unit]
+StartLimitIntervalSec=1h
+StartLimitBurst=1
+[Service]
+Type=oneshot
+```
+
+The result: healthy cadence is untouched, a failure streaks the retry gap out to an hour, and
+at most one alert an hour arrives. What systemd cannot express is "stop after one hour of
+consecutive failures" - it has no notion of consecutive - so a job that must eventually give up
+entirely needs a wrapper that tracks failure state itself.
 
 ## Principles it instantiates
 
@@ -143,6 +172,8 @@ that path has to work before the job is trusted.
 not reach back to the plaintext copy the migration came from, and only rotation repairs that.
 The blueprint assumes the rotation is either done or consciously owed.
 
-**Hiding the failure behind a notification is a choice.** Stop-after-burst with one message is
-right for a fetch job whose failure does not self-heal; it is wrong for a job that must keep
-trying through a transient outage, where retry-forever with growing gaps is the better shape.
+**Retrying forever is a choice, and giving up is not free either.** Growing-gap retry with one
+alert an hour is right for a fetch job: a wrong credential is not self-healing, and an hour
+between attempts is harmless for mail. A job that must *stop* and stay stopped after persistent
+failure - because it bills something, or because a retry storm is itself the harm - needs a
+wrapper that counts failures itself; systemd offers no consecutive-failure trigger.
