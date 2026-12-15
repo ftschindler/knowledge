@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-15
+
+- add tool page, "Freehand", as a draft
+
 ## 2026-12-10
 
 - add finding, "The xe driver freezes the whole machine where i915 froze only Plasma"
