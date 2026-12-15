@@ -2,6 +2,8 @@
 
 ## 2026-12-15
 
+- add blueprint, "Running a server background job as an unprivileged systemd timer"
+- add principle, "A secret's security is its weakest live copy, not its strongest store"
 - add tool page, "Freehand", as a draft
 
 ## 2026-12-10

@@ -24,6 +24,7 @@ most general.
 - [Validate config files against their published schema](validate_config_files_against_their_published_schema.md) - linting the configuration, not just the content
 - [Document a rationale for every disabled lint rule](document_a_rationale_for_every_disabled_lint_rule.md) - why a bare suppression is indistinguishable from an accident
 - [Grant least-privilege CI permissions at both workflow and job level](grant_least_privilege_ci_permissions_at_both_workflow_and_job_level.md) - scoping a CI token twice, so a job holds only what it uses
+- [A secret's security is its weakest live copy, not its strongest store](a_secrets_security_is_its_weakest_live_copy.md) - moving a secret to a safer store does not delete the plaintext copy it came from
 - [Split CI jobs for attributable failure and minimal dependencies](split_ci_jobs_for_attributable_failure_and_minimal_dependencies.md) - cutting a workflow where you want the red check to point
 - [Name every CI step so the run log reads as a narrative](name_every_ci_step_so_the_run_log_reads_as_a_narrative.md) - making a failing run readable before you expand anything
 - [Bound every CI job with an explicit timeout](bound_every_ci_job_with_an_explicit_timeout.md) - the six-hour default, and why it is never what you meant
