@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-17
+
+- correct the notification half of "Running a server background job as an unprivileged systemd timer": a start limit on the notifier alerts on the first blip and then blinds the next outage for an hour, so alert on staleness of the last good run instead
+
 ## 2026-12-15
 
 - add blueprint, "Running a server background job as an unprivileged systemd timer"

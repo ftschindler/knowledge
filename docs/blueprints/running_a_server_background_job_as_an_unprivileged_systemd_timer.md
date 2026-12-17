@@ -3,7 +3,7 @@ type: Blueprint
 title: Running a server background job as an unprivileged systemd timer
 description: The concrete packaging for a small recurring job on a server - a loginless system
   user, an ephemeral runner instead of an installed tool, a systemd-managed secret, and supervisor-owned
-  backoff with a failure notification.
+  backoff with a staleness-based failure notification.
 tags:
 - blueprint
 - software
@@ -15,7 +15,7 @@ tags:
 status: draft
 generated:
   by: opencode/deepseek-v4.1-flash-1017
-  at: '2026-12-15T11:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 ---
 The packaging for a small recurring job on a server - fetch a feed, poll an API, copy data,
 deliver mail - set out in four parts: the user, the tool, the secret, and the retry. Each part
@@ -122,24 +122,69 @@ rather than "broken" and hides itself. Backoff belongs in `Restart=`, which only
 a start limit belongs nowhere near a fixed-cadence timer.
 
 **And `OnFailure=` fires per attempt, not per incident.** Under `Restart=on-failure`, every
-failed attempt triggers the failure unit, so a naive notifier mails once per retry - observed at
-five messages in twenty seconds. Give the notifier its own throttle, which is the one place a
-start limit is the right tool because counting successful notifications is exactly what
-throttling means:
+failed attempt triggers the failure unit, so a naive notifier mails once per retry. The obvious
+throttle - a start limit on the notifier itself - is wrong twice over:
 
 ```ini
-# jobuser-notify.service
+# tempting, and wrong
 [Unit]
 StartLimitIntervalSec=1h
 StartLimitBurst=1
-[Service]
-Type=oneshot
 ```
 
-The result: healthy cadence is untouched, a failure streaks the retry gap out to an hour, and
-at most one alert an hour arrives. What systemd cannot express is "stop after one hour of
-consecutive failures" - it has no notion of consecutive - so a job that must eventually give up
-entirely needs a wrapper that tracks failure state itself.
+It alerts on the first failed attempt, which for a flaky upstream is usually a blip that the
+next retry fixes seconds later: the mail says "broken" while nothing ever broke. And because
+the hour is counted from the last mail, an unrelated outage that starts twenty minutes later
+finds the throttle still closed and stays silent. One false alarm buys an hour of real
+blindness, which is the wrong way round.
+
+**Alert on staleness of the last good run, not on attempts.** Have the service record its own
+success, and let the notifier read that instead of the failure:
+
+```ini
+# jobuser.service - ExecStartPost runs only when ExecStart succeeded
+ExecStartPost=/usr/bin/touch /var/lib/jobuser/last-success
+```
+
+```bash
+# jobuser-notify: decide, then mail. Runs on every failed attempt.
+S=/var/lib/jobuser
+age_mtime() { echo $(( $(date +%s) - $(stat -c %Y "$1" 2>/dev/null || echo 0) )); }
+
+# No stamp yet means no success ever: fall back to the state dir's own mtime.
+last=$S/last-success
+[ -e "$last" ] || last=$S
+[ "$(age_mtime "$last")" -lt 1800 ] && exit 0     # a blip never gets this far
+
+# Quiet if this outage was already announced and the reminder is not due.
+# A notification older than the last success belongs to a previous outage.
+note=$S/last-notified
+if [ -e "$note" ] && [ "$(stat -c %Y "$note")" -ge "$(stat -c %Y "$last")" ] &&
+   [ "$(age_mtime "$note")" -lt 82800 ]; then
+  exit 0
+fi
+mail_the_operator && touch "$note"
+```
+
+(The `stat` fallback matters on a fresh host: a brand-new state directory has a recent mtime,
+so a wrong credential would otherwise stay silent until the first success it can never
+produce.)
+
+Now the trigger is "nothing has succeeded for thirty minutes". A single rejected login never
+reaches it, because the retry succeeds five seconds later. One outage yields one mail, a
+recovery resets the comparison so the next outage alerts again, and a long outage re-minds
+daily. The notifier needs no start limit at all, because the stamps rather than the clock since
+the last mail decide.
+
+Note the consequence for the wording: the mail must say the job keeps retrying, because it
+does. Text carried over from a start-limit design that claimed it "will not retry until the
+window resets" is false under `Restart=on-failure` and reads as a different failure than the
+one that happened.
+
+What systemd still cannot express is "stop after one hour of consecutive failures" - it has no
+notion of consecutive - so a job that must eventually give up entirely needs a wrapper that
+tracks failure state itself. The staleness stamp is the first half of that wrapper; the give-up
+counter is the second.
 
 ## Principles it instantiates
 
@@ -153,7 +198,12 @@ which is the secret half and the one most easily thought solved.
 - **Rotate the credential** by re-running the encrypt command with the new value on stdin, to
   the same path, then `systemctl restart` nothing - the next timer run reads the new blob.
 - **Watch the failure path once, on purpose.** Force a bad credential and confirm the
-  notification arrives where you can see it. A notifier that has never fired is a guess.
+  notification arrives where you can see it. A notifier that has never fired is a guess. Do
+  this past the staleness threshold, not instantly: a fresh bad credential stays quiet for
+  thirty minutes by design, and testing before then proves the quiet branch, not the loud one.
+- **Watch the quiet branch too.** Confirm one transient failure does *not* mail - a single
+  rejected login, or a killed run whose retry succeeds - or the alert you tuned to be rare will
+  turn out never to have been reachable.
 - **Keep the state directory.** The runner's cache and the job's own state live under the same
   `StateDirectory`/`CacheDirectory`, so a clean host rebuild loses nothing that matters and a
   cold cache is the only thing to re-warm.
@@ -172,8 +222,8 @@ that path has to work before the job is trusted.
 not reach back to the plaintext copy the migration came from, and only rotation repairs that.
 The blueprint assumes the rotation is either done or consciously owed.
 
-**Retrying forever is a choice, and giving up is not free either.** Growing-gap retry with one
-alert an hour is right for a fetch job: a wrong credential is not self-healing, and an hour
-between attempts is harmless for mail. A job that must *stop* and stay stopped after persistent
-failure - because it bills something, or because a retry storm is itself the harm - needs a
-wrapper that counts failures itself; systemd offers no consecutive-failure trigger.
+**Retrying forever is a choice, and giving up is not free either.** Growing-gap retry with a
+daily alert while it lasts is right for a fetch job: a wrong credential is not self-healing, and
+an hour between attempts is harmless for mail. A job that must *stop* and stay stopped after
+persistent failure - because it bills something, or because a retry storm is itself the harm -
+needs a wrapper that counts failures itself; systemd offers no consecutive-failure trigger.
